@@ -150,12 +150,12 @@ const Lookbook = () => {
                   Interested in commissioning a similar piece for your wedding or event?
                 </p>
                 <a
-                  href={`https://wa.me/919876543210?text=Hello%20D-wings%20Studio%2C%20I%20saw%20${encodeURIComponent(activeLightboxItem.title)}%20in%20your%20Lookbook%20and%20would%20like%20to%20inquire%20about%20customization.`}
+                  href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=Hello%20D-wings%20Studio%2C%20I%20saw%20${encodeURIComponent(activeLightboxItem.title)}%20in%20your%20Lookbook%20and%20would%20like%20to%20inquire%20about%20customization.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 bg-[#25D366] text-white text-xs uppercase tracking-luxury font-semibold hover:opacity-90 flex items-center justify-center gap-2 transition-opacity"
                 >
-                  <span>Inquire on WhatsApp</span>
+                  <span>Inquire on WhatsApp ({BUSINESS_INFO.phone})</span>
                 </a>
               </div>
             </div>

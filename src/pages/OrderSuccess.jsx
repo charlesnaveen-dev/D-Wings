@@ -23,12 +23,12 @@ const OrderSuccess = () => {
     orderId: "DW-849201",
     date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
     customer: {
-      fullName: "Priya Sundaram",
-      phone: "+91 98765 43210",
-      address: "Door No. 24, Trichy Road, Sungam",
+      fullName: "Ananya Ramakrishnan",
+      phone: "+91 95003 64549",
+      address: "Ratha Krishna Complex, 1668/5, Trichy Rd, Sungam",
       city: "Coimbatore",
       state: "Tamil Nadu",
-      pincode: "641018",
+      pincode: "641045",
       fittingPreference: "Studio Walk-in Fitting (Sungam, Coimbatore)"
     },
     items: [
@@ -173,7 +173,15 @@ const OrderSuccess = () => {
             Continue Shopping
           </Link>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <a
+              href={BUSINESS_INFO.phoneDialUrl}
+              className="flex-1 sm:flex-none py-3 px-4 bg-dw-dark text-white text-xs uppercase tracking-wider font-semibold hover:bg-stone-800 transition-colors flex items-center justify-center gap-1.5"
+            >
+              <Phone size={14} className="text-dw-gold" />
+              <span>Call: {BUSINESS_INFO.phone}</span>
+            </a>
+
             <a
               href={BUSINESS_INFO.whatsappUrl}
               target="_blank"

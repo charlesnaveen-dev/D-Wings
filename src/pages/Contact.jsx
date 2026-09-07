@@ -100,14 +100,16 @@ const Contact = () => {
               <MapPin size={18} />
             </div>
             <h3 className="font-serif text-lg font-medium text-dw-dark">
-              Sungam Studio
+              Studio Location
             </h3>
             <p className="text-xs text-stone-500 font-light">
               Visit our atelier for fabric draping, fittings, and trials.
             </p>
-            <p className="text-xs font-semibold text-dw-dark pt-1">
-              Sungam, Coimbatore (CBE), TN
-            </p>
+            <div className="text-xs font-semibold text-dw-dark pt-1 leading-snug">
+              <p>Ratha Krishna Complex, 1668/5,</p>
+              <p>Trichy Rd, Sungam, Ramasamy Nagar,</p>
+              <p>Coimbatore, Tamil Nadu 641045</p>
+            </div>
           </div>
           <a
             href={BUSINESS_INFO.googleMapsUrl}
@@ -212,7 +214,7 @@ const Contact = () => {
                 <input
                   type="tel"
                   required
-                  placeholder="e.g. +91 98765 43210"
+                  placeholder="e.g. +91 95003 64549"
                   value={formData.phoneNumber}
                   onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                   className="w-full bg-dw-ivory border border-dw-border p-3 text-dw-dark placeholder-stone-400 focus:outline-none focus:border-dw-gold"

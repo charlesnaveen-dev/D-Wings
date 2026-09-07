@@ -143,7 +143,7 @@ const Checkout = () => {
                 <input
                   type="tel"
                   required
-                  placeholder="e.g. +91 98765 43210"
+                  placeholder="e.g. +91 95003 64549"
                   value={customerInfo.phone}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
                   className="w-full bg-dw-ivory border border-dw-border p-3 text-dw-dark placeholder-stone-400 focus:outline-none focus:border-dw-gold"

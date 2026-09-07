@@ -73,19 +73,25 @@ const MobileDrawer = ({ isOpen, onClose, navLinks }) => {
           <div className="grid grid-cols-2 gap-2">
             <a
               href={BUSINESS_INFO.phoneDialUrl}
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-dw-dark text-white text-xs tracking-wider uppercase font-medium hover:bg-stone-800 transition-colors"
+              className="flex flex-col items-center justify-center py-2 px-2 bg-dw-dark text-white text-[11px] tracking-wider uppercase font-medium hover:bg-stone-800 transition-colors text-center"
             >
-              <Phone size={13} className="text-dw-gold" />
-              <span>Call Now</span>
+              <div className="flex items-center gap-1">
+                <Phone size={12} className="text-dw-gold" />
+                <span>Call Now</span>
+              </div>
+              <span className="text-[9px] text-dw-nude font-mono">{BUSINESS_INFO.phone}</span>
             </a>
             <a
               href={BUSINESS_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-[#25D366] text-white text-xs tracking-wider uppercase font-medium hover:opacity-90 transition-opacity"
+              className="flex flex-col items-center justify-center py-2 px-2 bg-[#25D366] text-white text-[11px] tracking-wider uppercase font-medium hover:opacity-90 transition-opacity text-center"
             >
-              <MessageSquare size={13} />
-              <span>WhatsApp</span>
+              <div className="flex items-center gap-1">
+                <MessageSquare size={12} />
+                <span>WhatsApp</span>
+              </div>
+              <span className="text-[9px] text-emerald-100 font-mono">{BUSINESS_INFO.whatsappNumber}</span>
             </a>
           </div>
 
@@ -93,10 +99,10 @@ const MobileDrawer = ({ isOpen, onClose, navLinks }) => {
             href={BUSINESS_INFO.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-dw-dark border border-dw-border bg-white hover:border-dw-gold transition-colors font-medium"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 text-[11px] text-dw-dark border border-dw-border bg-white hover:border-dw-gold transition-colors font-medium text-center"
           >
-            <MapPin size={13} className="text-dw-gold" />
-            <span>Directions: Sungam, CBE</span>
+            <MapPin size={13} className="text-dw-gold flex-shrink-0" />
+            <span className="truncate">Directions: Ratha Krishna Complex, Sungam</span>
           </a>
 
           <a

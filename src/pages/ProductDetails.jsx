@@ -255,16 +255,26 @@ const ProductDetails = () => {
               Buy Now (Express Checkout)
             </button>
 
-            {/* Direct Studio WhatsApp Inquiry */}
-            <a
-              href={`https://wa.me/919876543210?text=Hello%20D-wings%20Studio%2C%20I%20am%20interested%20in%20custom%20tailoring%20for%20${encodeURIComponent(product.name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 border border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10 text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-2 transition-colors"
-            >
-              <MessageSquare size={14} />
-              <span>Inquire About Custom Fit on WhatsApp</span>
-            </a>
+            {/* Direct Studio WhatsApp Inquiry & Call */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=Hello%20D-wings%20Studio%2C%20I%20am%20interested%20in%20custom%20tailoring%20for%20${encodeURIComponent(product.name)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-3 border border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10 text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors text-center"
+              >
+                <MessageSquare size={14} />
+                <span>WhatsApp Fit</span>
+              </a>
+
+              <a
+                href={BUSINESS_INFO.phoneDialUrl}
+                className="py-2.5 px-3 border border-dw-border text-dw-dark hover:border-dw-gold text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors text-center"
+              >
+                <Phone size={13} className="text-dw-gold" />
+                <span>Call: {BUSINESS_INFO.phone}</span>
+              </a>
+            </div>
           </div>
 
           {/* Accordion Tabs */}

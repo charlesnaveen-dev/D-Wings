@@ -53,16 +53,21 @@ const Navbar = () => {
       {/* Top verified alert bar */}
       <div className="bg-dw-dark text-dw-nude text-xs tracking-luxury uppercase py-2 px-4 text-center transition-all duration-300">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <span className="hidden md:inline-flex items-center gap-1 text-[11px]">
+          <a
+            href={BUSINESS_INFO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center gap-1 text-[11px] hover:text-white transition-colors"
+          >
             <MapPin size={12} className="text-dw-gold" />
-            {BUSINESS_INFO.locationShort}
-          </span>
+            <span>{BUSINESS_INFO.locationShort}</span>
+          </a>
           <span className="mx-auto font-medium text-[11px] sm:text-xs">
             {BUSINESS_INFO.bioHighlights[0]} • Sungam Atelier
           </span>
           <span className="hidden md:inline-flex items-center gap-3 text-[11px]">
             <a href={BUSINESS_INFO.phoneDialUrl} className="hover:text-white transition-colors flex items-center gap-1">
-              <Phone size={11} className="text-dw-gold" /> Call Studio
+              <Phone size={11} className="text-dw-gold" /> Call: {BUSINESS_INFO.phone}
             </a>
             <span className="text-stone-600">|</span>
             <a href={BUSINESS_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
