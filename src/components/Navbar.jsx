@@ -50,8 +50,8 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Top verified alert bar */}
-      <div className="bg-dw-dark text-dw-nude text-xs tracking-luxury uppercase py-2 px-4 text-center transition-all duration-300">
+      {/* Top verified alert bar (Desktop/Tablet only) */}
+      <div className="hidden md:block bg-dw-dark text-dw-nude text-xs tracking-luxury uppercase py-2 px-4 text-center transition-all duration-300">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <a
             href={BUSINESS_INFO.googleMapsUrl}

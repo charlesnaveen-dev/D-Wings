@@ -21,41 +21,49 @@ const Home = () => {
     <div className="space-y-20 sm:space-y-28 pb-16">
       
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[85vh] lg:min-h-[92vh] flex items-center justify-center overflow-hidden bg-dw-ivory">
+      <section className="relative min-h-[88vh] md:min-h-[85vh] lg:min-h-[92vh] flex flex-col justify-end md:justify-center md:items-center overflow-hidden bg-dw-ivory">
         {/* Background Editorial Image */}
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2000&q=90"
             alt="D-wings Couture Editorial Hero"
-            className="w-full h-full object-cover object-top filter brightness-[0.92] scale-105 animate-pulse-slow"
+            className="w-full h-full object-cover object-[center_18%] md:object-top filter brightness-[0.92] scale-105 animate-pulse-slow"
           />
-          {/* Subtle gradient overlay to enhance readability without hiding photo */}
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-900/60 via-stone-900/30 to-stone-900/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+          {/* Mobile-only bottom contrast gradient (leaves model face completely clear at top) */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-50% to-transparent md:hidden" />
+          {/* Desktop gradient overlays (unchanged) */}
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-stone-900/60 via-stone-900/30 to-stone-900/50" />
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white space-y-6 pt-12">
+        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 text-center text-white space-y-3.5 sm:space-y-6 pb-10 pt-20 md:py-12 w-full">
           
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-dw-nude text-xs uppercase tracking-luxury font-medium animate-fadeIn">
-            <Sparkles size={13} className="text-dw-gold" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-dw-nude text-[10px] sm:text-xs uppercase tracking-luxury font-medium animate-fadeIn">
+            <Sparkles size={11} className="text-dw-gold sm:w-[13px] sm:h-[13px]" />
             <span>{BUSINESS_INFO.tagline}</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-wide text-white leading-tight">
+          <h1 className="font-serif text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-wide text-white leading-[1.18] sm:leading-tight">
             The Poetry of <br />
             <span className="italic font-light text-dw-nude">Handcrafted Couture</span>
           </h1>
 
-          <p className="max-w-xl mx-auto text-xs sm:text-sm md:text-base text-stone-200 font-light tracking-wide leading-relaxed">
+          {/* Desktop Description (Unchanged) */}
+          <p className="hidden md:block max-w-xl mx-auto text-xs sm:text-sm md:text-base text-stone-200 font-light tracking-wide leading-relaxed">
             Specializing in Bridal & Aari Couture, Designer Blouses, Pre-pleated Saree Frocks, and Bespoke Stage Costumes crafted at our atelier in Sungam, Coimbatore.
           </p>
 
-          {/* Action CTAs */}
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* Shortened Mobile Description */}
+          <p className="md:hidden text-[11.5px] uppercase tracking-luxury text-stone-200 font-light max-w-xs mx-auto">
+            Bridal & Aari Couture • Bespoke Designer Wear
+          </p>
+
+          {/* Action CTAs: Full-width stacked on mobile with comfortable margins; side-by-side on desktop */}
+          <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-sm sm:max-w-none mx-auto">
             <Link
               to="/shop"
-              className="w-full sm:w-auto px-8 py-4 bg-white text-dw-dark text-xs uppercase tracking-luxury font-bold hover:bg-dw-blush transition-all duration-300 shadow-elevated flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-white text-dw-dark text-xs uppercase tracking-luxury font-bold hover:bg-dw-blush transition-all duration-300 shadow-elevated flex items-center justify-center gap-2"
             >
               <span>Shop Collection</span>
               <ArrowRight size={14} />
@@ -63,14 +71,14 @@ const Home = () => {
 
             <Link
               to="/about"
-              className="w-full sm:w-auto px-8 py-4 bg-transparent text-white border border-white/70 text-xs uppercase tracking-luxury font-semibold hover:bg-white/15 backdrop-blur-xs transition-all duration-300 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-transparent text-white border border-white/70 text-xs uppercase tracking-luxury font-semibold hover:bg-white/15 backdrop-blur-xs transition-all duration-300 flex items-center justify-center gap-2"
             >
               <span>Explore The Studio</span>
             </Link>
           </div>
 
-          {/* Verified tag */}
-          <div className="pt-8 flex items-center justify-center gap-6 text-[11px] text-stone-300 tracking-wider">
+          {/* 3-Column Info Row: Desktop only (removed from mobile hero overlay) */}
+          <div className="hidden md:flex pt-8 items-center justify-center gap-6 text-[11px] text-stone-300 tracking-wider">
             <span className="flex items-center gap-1.5">
               <MapPin size={13} className="text-dw-gold" /> Sungam, Coimbatore
             </span>
@@ -83,10 +91,22 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 2. VERIFIED HIGHLIGHT TICKER */}
-      <section className="bg-dw-blush/60 border-y border-dw-border py-4">
+      {/* 2. VERIFIED HIGHLIGHT TICKER / MOBILE INFORMATION STRIP */}
+      <section className="bg-dw-blush/60 border-y border-dw-border py-3 sm:py-4">
         <div className="max-w-7xl mx-auto px-4 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-around gap-6 text-center text-xs tracking-luxury uppercase text-dw-dark font-medium">
+          {/* Mobile information strip (moved from inside the hero) */}
+          <div className="md:hidden flex items-center justify-center gap-2 text-center text-[10.5px] uppercase tracking-wider text-dw-dark font-medium">
+            <span className="flex items-center gap-1">
+              <MapPin size={12} className="text-dw-gold flex-shrink-0" /> Sungam, Coimbatore
+            </span>
+            <span className="text-dw-gold">•</span>
+            <span>Bespoke Trials</span>
+            <span className="text-dw-gold">•</span>
+            <span>DM to Book</span>
+          </div>
+
+          {/* Desktop highlight ticker (unchanged) */}
+          <div className="hidden md:flex flex-wrap items-center justify-around gap-6 text-center text-xs tracking-luxury uppercase text-dw-dark font-medium">
             {BUSINESS_INFO.bioHighlights.map((item, index) => (
               <div key={index} className="flex items-center gap-3">
                 <span className="text-dw-gold">✦</span>
