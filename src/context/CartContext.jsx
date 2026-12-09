@@ -3,6 +3,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const CartContext = createContext();
 
 const STORAGE_KEY = 'dwings_cart_items_v1';
+const NOTE_STORAGE_KEY = 'dwings_order_note_v1';
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
@@ -12,6 +13,14 @@ export const CartProvider = ({ children }) => {
     } catch (e) {
       console.error('Failed to load cart from localStorage:', e);
       return [];
+    }
+  });
+
+  const [orderNote, setOrderNote] = useState(() => {
+    try {
+      return localStorage.getItem(NOTE_STORAGE_KEY) || '';
+    } catch {
+      return '';
     }
   });
 
@@ -26,6 +35,14 @@ export const CartProvider = ({ children }) => {
       console.error('Failed to save cart to localStorage:', e);
     }
   }, [cartItems]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(NOTE_STORAGE_KEY, orderNote);
+    } catch {
+      // ignore
+    }
+  }, [orderNote]);
 
   const showToast = (message) => {
     setToastMessage(message);
@@ -42,23 +59,25 @@ export const CartProvider = ({ children }) => {
       const existingIndex = prevItems.findIndex(item => item.cartItemId === cartItemId);
       if (existingIndex > -1) {
         const updated = [...prevItems];
-        updated[existingIndex].quantity += quantity;
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + quantity
+        };
         return updated;
-      } else {
-        return [
-          ...prevItems,
-          {
-            cartItemId,
-            productId: product.id,
-            name: product.name,
-            price: product.price,
-            image: product.images[0],
-            categoryName: product.categoryName,
-            size: chosenSize,
-            quantity: quantity
-          }
-        ];
       }
+      return [
+        ...prevItems,
+        {
+          cartItemId,
+          productId: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.images[0],
+          categoryName: product.categoryName,
+          size: chosenSize,
+          quantity
+        }
+      ];
     });
 
     showToast(`Added "${product.name}" (${chosenSize}) to your bag.`);
@@ -83,6 +102,7 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => {
     setCartItems([]);
+    setOrderNote('');
   };
 
   const openCart = () => setIsCartOpen(true);
@@ -110,7 +130,9 @@ export const CartProvider = ({ children }) => {
         shipping,
         total,
         totalCount,
-        toastMessage
+        toastMessage,
+        orderNote,
+        setOrderNote,
       }}
     >
       {children}

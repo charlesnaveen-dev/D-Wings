@@ -14,6 +14,7 @@
 export const PRODUCTS = [
   {
     id: "dw-01",
+    sku: "DW-01",
     name: "The Sungam Heritage Aari Bridal Lehenga",
     price: 48500,
     category: "bridal-aari",
@@ -40,6 +41,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-02",
+    sku: "DW-02",
     name: "Zardozi Blossom Royal Silk Blouse",
     price: 14200,
     category: "designer-blouses",
@@ -65,6 +67,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-03",
+    sku: "DW-03",
     name: "Aura Drape Organza Saree Frock Gown",
     price: 24800,
     category: "saree-frocks",
@@ -90,6 +93,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-04",
+    sku: "DW-04",
     name: "Marigold Pure Chanderi Kurthi Suit Set",
     price: 16500,
     category: "kurthi-sets",
@@ -115,6 +119,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-05",
+    sku: "DW-05",
     name: "The Runway Mirage Cape Ensemble",
     price: 38000,
     category: "fashion-shows",
@@ -139,6 +144,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-06",
+    sku: "DW-06",
     name: "Ivory Radiance Cutwork Aari Blouse",
     price: 12500,
     category: "designer-blouses",
@@ -163,6 +169,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-07",
+    sku: "DW-07",
     name: "Kashmiri Aari Embroidered Velvet Lehenga",
     price: 52000,
     category: "bridal-aari",
@@ -187,6 +194,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-08",
+    sku: "DW-08",
     name: "Celeste Pre-Stitched Pleated Saree Gown",
     price: 21500,
     category: "saree-frocks",
@@ -211,6 +219,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-09",
+    sku: "DW-09",
     name: "Emerald Silk Anarkali Kurthi Ensemble",
     price: 18900,
     category: "kurthi-sets",
@@ -235,6 +244,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-10",
+    sku: "DW-10",
     name: "Golden Hour Couture Runway Corset Gown",
     price: 42000,
     category: "fashion-shows",
@@ -259,6 +269,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-11",
+    sku: "DW-11",
     name: "Rose Blush Aari Sheer Sleeve Blouse",
     price: 11800,
     category: "designer-blouses",
@@ -283,6 +294,7 @@ export const PRODUCTS = [
   },
   {
     id: "dw-12",
+    sku: "DW-12",
     name: "Contemporary Pleated Saree Dress",
     price: 19500,
     category: "saree-frocks",

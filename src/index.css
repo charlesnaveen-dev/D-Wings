@@ -3,43 +3,101 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --dw-bg: #ffffff;
+    --dw-surface: #f6f4f0;
+    --dw-text: #161413;
+    --dw-muted: #6e6761;
+    --dw-accent: #7c5e3b;
+    --dw-gold: #b8966c;
+    --dw-border: #ebebeb;
+    --dw-radius-btn: 3px;
+    --dw-radius-media: 10px;
+    --dw-container-max: 1600px;
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     color: #161413;
-    background-color: #FCFAF7;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #ffffff;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid #7c5e3b;
+    outline-offset: 2px;
   }
 }
 
-/* Custom delicate luxury scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Native modal dialog scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
 }
 
-::-webkit-scrollbar-track {
-  background: #FCFAF7;
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #DFC9BD;
-  border-radius: 3px;
+/* Site container matching Maybell 1600px max with 15px / 30px / 50px gutters */
+.site-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 15px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #C5A880;
+@media (min-width: 768px) {
+  .site-container {
+    padding-inline: 30px;
+  }
 }
 
-/* Hide scrollbars when needed */
+@media (min-width: 1150px) {
+  .site-container {
+    padding-inline: 50px;
+  }
+}
+
+/* Maybell-style marquee track */
+@keyframes dw-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dw-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dw-marquee 32s linear infinite;
+}
+
+.dw-marquee-wrap:hover .dw-marquee-track,
+.dw-marquee-wrap:focus-within .dw-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -48,27 +106,124 @@
   scrollbar-width: none;
 }
 
-/* Luxury animations and transitions */
-.transition-smooth {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf8f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6c0b2;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c5e3b;
 }
 
-.hover-lift {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+/* Maybell editorial category arch shapes for first/alternating cards */
+.category-arch-frame {
+  border-radius: 10px;
 }
 
-.hover-lift:hover {
-  transform: translateY(-4px);
+@media (min-width: 768px) {
+  .category-arch-1 {
+    border-radius: 180px 180px 0 0;
+  }
+  .category-arch-2 {
+    border-radius: 0 180px 0 0;
+  }
+  .category-arch-3 {
+    border-radius: 0;
+  }
+  .category-arch-4 {
+    border-radius: 0 140px 0 140px;
+  }
+  .category-arch-5 {
+    border-radius: 10px;
+  }
 }
 
-.glass-nav {
-  background: rgba(252, 250, 247, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Button primitives matching Maybell 3px radius & sizing */
+.btn-dw-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.75rem;
+  background-color: #161413;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid #161413;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
-.text-gold-gradient {
-  background: linear-gradient(135deg, #A8895E 0%, #C5A880 50%, #B69566 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.btn-dw-primary:hover {
+  background-color: #2d2927;
+  border-color: #2d2927;
+}
+
+.btn-dw-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.75rem;
+  background-color: #ffffff;
+  color: #161413;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid #161413;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-dw-outline:hover {
+  background-color: #161413;
+  color: #ffffff;
+}
+
+.btn-dw-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.75rem;
+  background-color: #7c5e3b;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid #7c5e3b;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-dw-accent:hover {
+  background-color: #654b2e;
+  border-color: #654b2e;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .dw-marquee-track {
+    animation: none;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,117 +1,106 @@
-import React from 'react';
-import { X, Ruler, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, Sparkles } from 'lucide-react';
 
 const SizeGuideModal = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  const handleBackdropPointerDown = (e) => {
+    if (e.target === dialogRef.current) {
+      onClose();
+    }
+  };
+
+  if (!isOpen) {
+    return <dialog ref={dialogRef} className="hidden" aria-hidden="true" />;
+  }
+
+  const sizeRows = [
+    { size: 'XS', bust: '32" – 33"', waist: '26" – 27"', hip: '35" – 36"', length: '13.5" – 14"' },
+    { size: 'S', bust: '34" – 35"', waist: '28" – 29"', hip: '37" – 38"', length: '14" – 14.5"' },
+    { size: 'M', bust: '36" – 37"', waist: '30" – 31"', hip: '39" – 40"', length: '14.5" – 15"' },
+    { size: 'L', bust: '38" – 40"', waist: '32" – 34"', hip: '41" – 43"', length: '15" – 15.5"' },
+    { size: 'XL', bust: '41" – 43"', waist: '35" – 37"', hip: '44" – 46"', length: '15.5" – 16"' },
+  ];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onPointerDown={handleBackdropPointerDown}
+      aria-labelledby="size-chart-heading"
+      className="m-auto w-[calc(100%-24px)] max-w-2xl bg-white p-6 sm:p-10 rounded-media border border-dw-border shadow-elevated"
+    >
+      <button
+        type="button"
         onClick={onClose}
-      />
-      <div className="flex min-h-full items-center justify-center p-4 text-center">
-        <div className="w-full max-w-2xl transform overflow-hidden bg-white p-6 sm:p-8 text-left align-middle shadow-xl transition-all border border-dw-border relative">
-          
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-stone-400 hover:text-dw-dark"
-            aria-label="Close modal"
-          >
-            <X size={20} />
-          </button>
+        autoFocus
+        className="absolute top-4 right-4 w-8 h-8 rounded-full bg-dw-surface text-dw-dark hover:bg-dw-border flex items-center justify-center transition-colors"
+        aria-label="Close size chart"
+      >
+        <X size={16} />
+      </button>
 
-          <div className="flex items-center gap-2 mb-2">
-            <Ruler size={18} className="text-dw-gold" />
-            <span className="text-xs uppercase tracking-luxury text-dw-gold font-semibold">
-              Fit & Tailoring Guide
-            </span>
-          </div>
+      {/* Maybell-matched centered serif heading & unit indicator */}
+      <div className="text-center space-y-2 mb-6">
+        <h1 id="size-chart-heading" className="font-serif text-3xl sm:text-[38px] font-normal text-dw-dark">
+          Studio Size Chart
+        </h1>
+        <p className="text-xs text-dw-muted">
+          Measure units: <span className="font-semibold text-dw-dark underline underline-offset-4">in</span>
+        </p>
+      </div>
 
-          <h3 className="font-serif text-2xl font-medium text-dw-dark mb-4">
-            D-wings Size & Custom Measurements
-          </h3>
+      {/* Clean Maybell dark header table */}
+      <div className="overflow-x-auto mb-6">
+        <table className="w-full text-center text-[13px] border-collapse">
+          <thead>
+            <tr className="bg-[#3A3A3A] text-white uppercase text-[11px] tracking-[0.06em] font-semibold">
+              <th scope="col" className="py-3 px-3">Size</th>
+              <th scope="col" className="py-3 px-3">Bust (in)</th>
+              <th scope="col" className="py-3 px-3">Waist (in)</th>
+              <th scope="col" className="py-3 px-3">Hip (in)</th>
+              <th scope="col" className="py-3 px-3">Blouse Length</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-dw-border text-dw-dark">
+            {sizeRows.map((row) => (
+              <tr key={row.size} className="hover:bg-dw-surface/60">
+                <td className="py-3 px-3 font-semibold">{row.size}</td>
+                <td className="py-3 px-3">{row.bust}</td>
+                <td className="py-3 px-3">{row.waist}</td>
+                <td className="py-3 px-3">{row.hip}</td>
+                <td className="py-3 px-3">{row.length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-          <p className="text-xs text-stone-600 leading-relaxed mb-6">
-            All D-wings garments are handcrafted at our studio. If you select <strong>"Custom Measure"</strong>, our master tailor will reach out to you directly via WhatsApp or phone to record your exact blouse, lehenga, or gown measurements before cutting the fabric.
+      <div className="p-4 bg-dw-surface border border-dw-border rounded-box flex items-start gap-3 text-left">
+        <Sparkles size={18} className="text-dw-gold-deep flex-shrink-0 mt-0.5" />
+        <div className="text-xs text-dw-muted leading-relaxed">
+          <p className="font-semibold text-dw-dark mb-0.5">Custom Measure Tailoring Included</p>
+          <p>
+            Select <strong>Custom Measure</strong> on any garment and our Coimbatore studio tailor will reach out via phone or WhatsApp to confirm your exact posture measurements prior to fabric cutting. Every piece includes generous 2-inch seam allowances.
           </p>
-
-          {/* Sizing Table */}
-          <div className="overflow-x-auto mb-6">
-            <table className="w-full text-left text-xs border-collapse border border-dw-border">
-              <thead>
-                <tr className="bg-dw-blush/60 text-dw-dark uppercase tracking-wider font-semibold">
-                  <th className="p-2.5 border border-dw-border">Size</th>
-                  <th className="p-2.5 border border-dw-border">Bust (inches)</th>
-                  <th className="p-2.5 border border-dw-border">Waist (inches)</th>
-                  <th className="p-2.5 border border-dw-border">Hip (inches)</th>
-                  <th className="p-2.5 border border-dw-border">Blouse Length</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-dw-border text-stone-700">
-                <tr>
-                  <td className="p-2.5 font-bold border border-dw-border">XS</td>
-                  <td className="p-2.5 border border-dw-border">32" - 33"</td>
-                  <td className="p-2.5 border border-dw-border">26" - 27"</td>
-                  <td className="p-2.5 border border-dw-border">35" - 36"</td>
-                  <td className="p-2.5 border border-dw-border">13.5" - 14"</td>
-                </tr>
-                <tr className="bg-dw-ivory/50">
-                  <td className="p-2.5 font-bold border border-dw-border">S</td>
-                  <td className="p-2.5 border border-dw-border">34" - 35"</td>
-                  <td className="p-2.5 border border-dw-border">28" - 29"</td>
-                  <td className="p-2.5 border border-dw-border">37" - 38"</td>
-                  <td className="p-2.5 border border-dw-border">14" - 14.5"</td>
-                </tr>
-                <tr>
-                  <td className="p-2.5 font-bold border border-dw-border">M</td>
-                  <td className="p-2.5 border border-dw-border">36" - 37"</td>
-                  <td className="p-2.5 border border-dw-border">30" - 31"</td>
-                  <td className="p-2.5 border border-dw-border">39" - 40"</td>
-                  <td className="p-2.5 border border-dw-border">14.5" - 15"</td>
-                </tr>
-                <tr className="bg-dw-ivory/50">
-                  <td className="p-2.5 font-bold border border-dw-border">L</td>
-                  <td className="p-2.5 border border-dw-border">38" - 40"</td>
-                  <td className="p-2.5 border border-dw-border">32" - 34"</td>
-                  <td className="p-2.5 border border-dw-border">41" - 43"</td>
-                  <td className="p-2.5 border border-dw-border">15" - 15.5"</td>
-                </tr>
-                <tr>
-                  <td className="p-2.5 font-bold border border-dw-border">XL</td>
-                  <td className="p-2.5 border border-dw-border">41" - 43"</td>
-                  <td className="p-2.5 border border-dw-border">35" - 37"</td>
-                  <td className="p-2.5 border border-dw-border">44" - 46"</td>
-                  <td className="p-2.5 border border-dw-border">15.5" - 16"</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="bg-dw-ivory p-4 border border-dw-border flex items-start gap-3">
-            <Sparkles size={18} className="text-dw-gold flex-shrink-0 mt-0.5" />
-            <div className="text-xs text-stone-600">
-              <p className="font-semibold text-dw-dark">Studio Tailoring Assurance</p>
-              <p className="mt-0.5">
-                Every piece includes generous 2-inch side seam margins for effortless future alterations. Studio walk-ins at Sungam, Coimbatore are also welcome for in-person trials.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 text-right">
-            <button
-              type="button"
-              onClick={onClose}
-              className="py-2 px-6 bg-dw-dark text-white text-xs uppercase tracking-luxury font-medium hover:bg-stone-800"
-            >
-              Got It
-            </button>
-          </div>
-
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
 

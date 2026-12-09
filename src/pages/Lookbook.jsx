@@ -1,168 +1,191 @@
-import React, { useState } from 'react';
-import { X, ZoomIn, Instagram, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, ZoomIn, Instagram, MessageSquare } from 'lucide-react';
 import { LOOKBOOK_ITEMS } from '../data/lookbook';
 import { BUSINESS_INFO } from '../data/businessInfo';
 
 const Lookbook = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeLightboxItem, setActiveLightboxItem] = useState(null);
+  const dialogRef = useRef(null);
 
-  const categories = ['All', 'Bridal Couture', 'Designer Blouses', 'Saree Frocks', 'Fashion Shows & Events', 'Ethnic Couture'];
+  const categories = [
+    'All',
+    'Bridal Couture',
+    'Designer Blouses',
+    'Saree Frocks',
+    'Fashion Shows & Events',
+    'Ethnic Couture',
+  ];
 
-  const filteredItems = selectedCategory === 'All'
-    ? LOOKBOOK_ITEMS
-    : LOOKBOOK_ITEMS.filter((item) => item.category === selectedCategory);
+  const filteredItems =
+    selectedCategory === 'All'
+      ? LOOKBOOK_ITEMS
+      : LOOKBOOK_ITEMS.filter((item) => item.category === selectedCategory);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (activeLightboxItem) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [activeLightboxItem]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-12">
-      
-      {/* Editorial Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="text-xs uppercase tracking-luxury text-dw-gold font-semibold">
-          Editorial Gallery
-        </p>
-        <h1 className="font-serif text-3xl sm:text-5xl font-normal text-dw-dark">
-          The Atelier Lookbook
-        </h1>
-        <div className="w-16 h-[1.5px] bg-dw-gold mx-auto" />
-        <p className="text-xs sm:text-sm text-dw-muted font-light leading-relaxed">
-          A visual chronicle of bridal commissions, delicate Aari needlecraft, and stage couture created by D-wings.
-        </p>
-      </div>
+    <div className="bg-white pb-16">
+      <div className="site-container pt-10 sm:pt-14 space-y-10">
+        <div className="text-center max-w-2xl mx-auto space-y-2.5">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-dw-gold-deep font-semibold">
+            Editorial Portfolio
+          </p>
+          <h1 className="font-serif text-[30px] sm:text-[42px] font-normal text-dw-dark">
+            The Atelier Lookbook
+          </h1>
+          <p className="text-[13.5px] text-dw-muted leading-relaxed">
+            A visual chronicle of bridal commissions, hand Aari needlecraft, and runway couture created at D-wings Studio, Coimbatore.
+          </p>
+        </div>
 
-      {/* Category Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setSelectedCategory(cat)}
-            className={`text-xs uppercase tracking-luxury py-2 px-4 transition-all duration-200 border ${
-              selectedCategory === cat
-                ? 'bg-dw-dark text-white border-dw-dark font-medium shadow-xs'
-                : 'bg-white text-stone-600 border-dw-border hover:border-dw-gold hover:text-dw-dark'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-2 text-xs font-medium rounded-btn border transition-colors ${
+                selectedCategory === cat
+                  ? 'bg-dw-dark text-white border-dw-dark'
+                  : 'bg-white text-dw-dark border-dw-border hover:border-dw-dark'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
 
-      {/* Masonry / Editorial Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredItems.map((item) => (
-          <div
-            key={item.id}
-            onClick={() => setActiveLightboxItem(item)}
-            className="group relative cursor-pointer overflow-hidden bg-dw-dark shadow-soft transition-all duration-500 hover:-translate-y-1"
-          >
-            {/* Image */}
-            <div className={`w-full ${item.aspectRatio} overflow-hidden bg-dw-blush/20`}>
+        {/* Grid matching Maybell rounded-10px 2:3 cards */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          {filteredItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveLightboxItem(item)}
+              className="group relative aspect-[2/3] w-full rounded-media overflow-hidden bg-dw-surface text-left"
+            >
               <img
                 src={item.image}
                 alt={item.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-85"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
-            </div>
-
-            {/* Hover Caption Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6 text-white">
-              <div className="self-end p-2 bg-white/20 backdrop-blur-xs rounded-full">
-                <ZoomIn size={16} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4 sm:p-5 text-white">
+                <span className="self-end w-8 h-8 rounded-full bg-white/90 text-dw-dark flex items-center justify-center">
+                  <ZoomIn size={15} />
+                </span>
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-dw-nude font-medium block">
+                    {item.category}
+                  </span>
+                  <span className="font-serif text-lg font-normal block leading-snug">
+                    {item.title}
+                  </span>
+                </div>
               </div>
+            </button>
+          ))}
+        </div>
 
-              <div className="space-y-1 transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
-                <p className="text-[10px] uppercase tracking-luxury text-dw-gold font-semibold">
-                  {item.category}
-                </p>
-                <h3 className="font-serif text-2xl font-normal">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-stone-300 font-light line-clamp-2">
-                  {item.description}
-                </p>
-              </div>
-            </div>
+        {/* Instagram CTA Strip */}
+        <div className="bg-dw-surface border border-dw-border rounded-media p-8 text-center space-y-3 max-w-2xl mx-auto">
+          <h2 className="font-serif text-2xl font-normal text-dw-dark">
+            Follow Live Studio Chronicles
+          </h2>
+          <p className="text-[13px] text-dw-muted">
+            View behind-the-scenes Aari embroidery work, real bride fittings, and runway archives on Instagram.
+          </p>
+          <div className="pt-1">
+            <a
+              href={BUSINESS_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-dw-primary px-7"
+            >
+              <Instagram size={15} />
+              <span>Follow {BUSINESS_INFO.instagramHandle}</span>
+            </a>
           </div>
-        ))}
+        </div>
       </div>
 
-      {/* Instagram Invitation Strip */}
-      <div className="bg-dw-blush/40 border border-dw-border p-8 text-center space-y-4 max-w-3xl mx-auto">
-        <Sparkles size={20} className="text-dw-gold mx-auto" />
-        <h3 className="font-serif text-2xl font-medium text-dw-dark">
-          Explore Live Runway Archives & Reels
-        </h3>
-        <p className="text-xs text-stone-600 font-light leading-relaxed">
-          Follow our Instagram handle for real bride stories, custom sleeve designs, customer trial fittings, and fashion show chronicles.
-        </p>
-        <a
-          href={BUSINESS_INFO.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 py-3 px-6 bg-dw-dark text-white text-xs uppercase tracking-luxury font-medium hover:bg-stone-800 transition-colors"
-        >
-          <Instagram size={14} className="text-dw-gold" />
-          <span>Follow {BUSINESS_INFO.instagramHandle}</span>
-        </a>
-      </div>
+      {/* Native <dialog> Lightbox */}
+      <dialog
+        ref={dialogRef}
+        onClose={() => setActiveLightboxItem(null)}
+        onCancel={(e) => {
+          e.preventDefault();
+          setActiveLightboxItem(null);
+        }}
+        onPointerDown={(e) => {
+          if (e.target === dialogRef.current) setActiveLightboxItem(null);
+        }}
+        aria-labelledby="lightbox-title"
+        className="m-auto w-[calc(100%-24px)] max-w-4xl bg-white p-0 rounded-media border border-dw-border shadow-elevated overflow-hidden"
+      >
+        {activeLightboxItem && (
+          <div className="relative flex flex-col md:flex-row max-h-[88dvh]">
+            <button
+              type="button"
+              onClick={() => setActiveLightboxItem(null)}
+              autoFocus
+              aria-label="Close lookbook preview"
+              className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/90 text-dw-dark border border-dw-border flex items-center justify-center z-10"
+            >
+              <X size={16} />
+            </button>
 
-      {/* Lightbox Modal */}
-      {activeLightboxItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => setActiveLightboxItem(null)}
-            className="absolute top-6 right-6 p-2 text-white hover:text-dw-gold z-10"
-            aria-label="Close lightbox"
-          >
-            <X size={28} />
-          </button>
-
-          <div className="max-w-4xl max-h-[90vh] flex flex-col md:flex-row bg-dw-dark text-white overflow-hidden shadow-2xl border border-stone-800">
-            {/* Image */}
-            <div className="md:w-3/5 bg-black flex items-center justify-center">
+            <div className="md:w-3/5 bg-dw-surface overflow-hidden">
               <img
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.title}
-                className="max-h-[75vh] w-full object-contain"
+                className="w-full h-full max-h-[50dvh] md:max-h-[88dvh] object-cover"
               />
             </div>
 
-            {/* Info */}
-            <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <p className="text-xs uppercase tracking-luxury text-dw-gold font-semibold">
+            <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between space-y-5 overflow-y-auto">
+              <div className="space-y-2.5">
+                <p className="text-[11px] uppercase tracking-[0.12em] text-dw-gold-deep font-semibold">
                   {activeLightboxItem.category}
                 </p>
-                <h3 className="font-serif text-3xl font-medium leading-tight">
+                <h2 id="lightbox-title" className="font-serif text-2xl sm:text-3xl font-normal text-dw-dark leading-snug">
                   {activeLightboxItem.title}
-                </h3>
-                <div className="w-12 h-[1.5px] bg-dw-gold" />
-                <p className="text-xs text-stone-300 leading-relaxed font-light">
+                </h2>
+                <p className="text-[13.5px] text-dw-muted leading-relaxed pt-1">
                   {activeLightboxItem.description}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-6 border-t border-stone-800">
-                <p className="text-[11px] text-stone-400">
-                  Interested in commissioning a similar piece for your wedding or event?
+              <div className="pt-4 border-t border-dw-border space-y-2.5">
+                <p className="text-xs text-dw-muted">
+                  Commission a bespoke outfit inspired by this silhouette:
                 </p>
                 <a
-                  href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=Hello%20D-wings%20Studio%2C%20I%20saw%20${encodeURIComponent(activeLightboxItem.title)}%20in%20your%20Lookbook%20and%20would%20like%20to%20inquire%20about%20customization.`}
+                  href={`https://wa.me/919500364549?text=${encodeURIComponent(
+                    `Hello D-wings Studio! I saw "${activeLightboxItem.title}" (${activeLightboxItem.category}) in your lookbook and would like to inquire about a custom garment.`
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 bg-[#25D366] text-white text-xs uppercase tracking-luxury font-semibold hover:opacity-90 flex items-center justify-center gap-2 transition-opacity"
+                  className="btn-dw-primary w-full bg-[#25D366] border-[#25D366] hover:bg-[#1fb857] hover:border-[#1fb857]"
                 >
-                  <span>Inquire on WhatsApp ({BUSINESS_INFO.phone})</span>
+                  <MessageSquare size={15} />
+                  <span>Inquire on WhatsApp</span>
                 </a>
               </div>
             </div>
           </div>
-        </div>
-      )}
-
+        )}
+      </dialog>
     </div>
   );
 };

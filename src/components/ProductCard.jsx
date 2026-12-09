@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ShoppingBag, Eye } from 'lucide-react';
+import { Heart, Eye, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 
-const ProductCard = ({ product, onQuickView }) => {
+const ProductCard = ({ product, onQuickView, layout = 'grid' }) => {
   const [isHovered, setIsHovered] = useState(false);
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
@@ -12,13 +12,12 @@ const ProductCard = ({ product, onQuickView }) => {
   const isFavorited = isInWishlist(product.id);
   const primaryImg = product.images[0];
   const secondaryImg = product.images[1] || primaryImg;
+  const quickSizes = (product.sizes || []).slice(0, 5);
 
-  const handleQuickAdd = (e) => {
+  const handleSizeQuickAdd = (e, size) => {
     e.preventDefault();
     e.stopPropagation();
-    // Quick add default size
-    const defaultSize = product.sizes ? product.sizes[0] : "Custom Measure";
-    addToCart(product, defaultSize, 1);
+    addToCart(product, size, 1);
   };
 
   const handleToggleWishlist = (e) => {
@@ -33,20 +32,96 @@ const ProductCard = ({ product, onQuickView }) => {
     if (onQuickView) onQuickView(product);
   };
 
+  // List view layout (matching Maybell's 1-column list toggle in collection toolbar)
+  if (layout === 'list') {
+    return (
+      <article className="group flex flex-col sm:flex-row gap-5 sm:gap-7 pb-6 border-b border-dw-border">
+        <div className="relative w-full sm:w-[210px] aspect-[2/3] rounded-media overflow-hidden bg-dw-surface flex-shrink-0">
+          <Link to={`/product/${product.id}`} className="block w-full h-full">
+            <img
+              src={primaryImg}
+              alt={product.name}
+              loading="lazy"
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+          </Link>
+          {(product.isNew || product.badge) && (
+            <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-dw-gold-deep text-white text-[11px] font-medium pointer-events-none">
+              {product.isNew ? 'New' : product.badge}
+            </span>
+          )}
+        </div>
+
+        <div className="flex-1 flex flex-col justify-between py-1 space-y-4">
+          <div className="space-y-2">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-dw-muted font-medium">
+              {product.categoryName}
+            </p>
+            <h3 className="font-serif text-xl sm:text-2xl font-normal text-dw-dark leading-snug">
+              <Link to={`/product/${product.id}`} className="hover:underline">
+                {product.name}
+              </Link>
+            </h3>
+            <p className="text-base font-semibold text-dw-dark">
+              ₹{product.price.toLocaleString('en-IN')}
+            </p>
+            <p className="text-[13px] text-dw-muted leading-relaxed line-clamp-2 max-w-2xl">
+              {product.description}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={(e) => handleSizeQuickAdd(e, product.sizes?.[0] || 'Custom Measure')}
+              className="btn-dw-primary h-[40px] min-h-0 px-5 text-xs"
+            >
+              <ShoppingBag size={13} />
+              <span>Add to bag</span>
+            </button>
+            {onQuickView && (
+              <button
+                type="button"
+                onClick={handleOpenQuickView}
+                className="btn-dw-outline h-[40px] min-h-0 px-4 text-xs"
+              >
+                <Eye size={13} />
+                <span>Quick View</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleToggleWishlist}
+              aria-label={isFavorited ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+              className={`h-[40px] px-3 border rounded-btn flex items-center gap-1.5 text-xs transition-colors ${
+                isFavorited
+                  ? 'border-dw-gold-deep text-dw-gold-deep bg-dw-blush/50'
+                  : 'border-dw-border text-dw-dark hover:border-dw-dark'
+              }`}
+            >
+              <Heart size={14} className={isFavorited ? 'fill-current' : ''} />
+              <span>{isFavorited ? 'Saved' : 'Save'}</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <div
-      className="group relative flex flex-col bg-white border border-dw-border-light hover:border-dw-nude transition-all duration-300 shadow-xs hover:shadow-soft"
+    <article
+      className="group relative flex flex-col"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Image Container with Dual Image Swap */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-dw-blush/30">
+      {/* 2:3 Portrait Rounded-10px Image Container (Exact Maybell proportions) */}
+      <div className="relative aspect-[2/3] w-full overflow-hidden rounded-media bg-dw-surface">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <img
             src={primaryImg}
             alt={product.name}
             loading="lazy"
-            className={`w-full h-full object-cover object-center transition-opacity duration-500 ${
+            className={`w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-[1.03] ${
               isHovered && secondaryImg !== primaryImg ? 'opacity-0' : 'opacity-100'
             }`}
           />
@@ -55,96 +130,86 @@ const ProductCard = ({ product, onQuickView }) => {
               src={secondaryImg}
               alt={`${product.name} alternate view`}
               loading="lazy"
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-[1.03] ${
                 isHovered ? 'opacity-100' : 'opacity-0'
               }`}
             />
           )}
         </Link>
 
-        {/* Badge */}
-        {product.badge && (
-          <div className="absolute top-3 left-3 bg-dw-dark/90 backdrop-blur-xs text-dw-nude text-[10px] tracking-luxury uppercase px-2.5 py-1 font-medium z-10 pointer-events-none">
-            {product.badge}
-          </div>
+        {/* Top-Right Pill Badge matching Maybell (e.g. "New" or "Signature") */}
+        {(product.isNew || product.badge) && (
+          <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-dw-gold-deep text-white text-[11px] font-medium leading-tight z-10 pointer-events-none">
+            {product.isNew ? 'New' : product.badge}
+          </span>
         )}
 
-        {/* Wishlist Button */}
-        <button
-          type="button"
-          onClick={handleToggleWishlist}
-          aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
-          className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all z-10 ${
-            isFavorited
-              ? 'bg-dw-gold text-white shadow-sm'
-              : 'bg-white/80 backdrop-blur-xs text-dw-dark hover:bg-white hover:text-dw-gold'
-          }`}
-        >
-          <Heart size={15} className={isFavorited ? 'fill-current' : ''} />
-        </button>
+        {/* Top-Left Subtle Wishlist Heart + Quick View */}
+        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 z-10">
+          <button
+            type="button"
+            onClick={handleToggleWishlist}
+            aria-label={isFavorited ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+              isFavorited
+                ? 'bg-dw-dark text-white opacity-100 shadow-sm'
+                : 'bg-white/90 text-dw-dark opacity-90 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-white shadow-luxury-sm'
+            }`}
+          >
+            <Heart size={14} className={isFavorited ? 'fill-current' : ''} />
+          </button>
 
-        {/* Desktop Quick Actions Overlay */}
-        <div
-          className={`hidden lg:flex absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/60 to-transparent items-center justify-between gap-2 transition-opacity duration-300 z-10 ${
-            isHovered ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            className="flex-1 py-2 px-3 bg-dw-dark text-white text-[11px] uppercase tracking-luxury font-medium hover:bg-stone-800 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
-          >
-            <ShoppingBag size={13} />
-            <span>Quick Add</span>
-          </button>
-          
-          <button
-            type="button"
-            onClick={handleOpenQuickView}
-            className="p-2 bg-white/90 text-dw-dark hover:bg-white hover:text-dw-gold transition-colors text-xs"
-            aria-label="Quick preview"
-            title="Quick Preview"
-          >
-            <Eye size={15} />
-          </button>
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={handleOpenQuickView}
+              aria-label={`Quick preview for ${product.name}`}
+              className="hidden lg:flex w-8 h-8 rounded-full bg-white/90 text-dw-dark items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-white transition-all shadow-luxury-sm"
+            >
+              <Eye size={14} />
+            </button>
+          )}
         </div>
+
+        {/* Desktop Hover Frosted Size Strip matching Maybell step_53_shot_1 */}
+        {quickSizes.length > 0 && (
+          <div
+            className={`hidden lg:flex items-center justify-center gap-1 absolute bottom-0 inset-x-0 px-2 py-2 bg-white/85 backdrop-blur-sm transition-all duration-200 z-10 ${
+              isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 pointer-events-none'
+            }`}
+          >
+            {quickSizes.map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                onClick={(e) => handleSizeQuickAdd(e, sz)}
+                title={`Quick add size ${sz}`}
+                className="px-1.5 py-0.5 text-[11px] font-medium text-dw-dark hover:bg-dw-dark hover:text-white rounded-[2px] transition-colors whitespace-nowrap"
+              >
+                {sz === 'Custom Measure' ? 'Custom' : sz}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Product Details info */}
-      <div className="p-3.5 sm:p-4 flex flex-col flex-grow justify-between">
-        <div>
-          <p className="text-[10px] uppercase tracking-luxury text-dw-muted font-medium mb-1 truncate">
-            {product.categoryName}
-          </p>
-          <h3 className="font-serif text-base sm:text-lg font-medium text-dw-dark leading-snug line-clamp-2 hover:text-dw-gold transition-colors">
-            <Link to={`/product/${product.id}`}>{product.name}</Link>
-          </h3>
-        </div>
-
-        <div className="mt-3 pt-2 border-t border-dw-border-light flex items-center justify-between">
-          <p className="text-sm sm:text-base font-semibold text-dw-dark">
+      {/* Product Title & Price below image (clean Maybell borderless typography) */}
+      <div className="pt-3 space-y-1 text-left">
+        <h3 className="font-sans text-[13.5px] sm:text-[14px] font-normal text-dw-dark leading-[1.35] truncate">
+          <Link to={`/product/${product.id}`} className="hover:underline underline-offset-2">
+            {product.name}
+          </Link>
+        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[13.5px] sm:text-[14px] font-semibold text-dw-dark">
             ₹{product.price.toLocaleString('en-IN')}
           </p>
-
-          {/* Available Sizes Hint */}
-          <div className="text-[10px] text-dw-muted font-medium tracking-wider">
-            {product.sizes ? `${product.sizes.length} Sizes` : 'Custom Fit'}
-          </div>
-        </div>
-
-        {/* Mobile Quick Add Button (Visible on mobile & tablet) */}
-        <div className="mt-3 lg:hidden flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            className="w-full py-2 bg-dw-ivory-dark hover:bg-dw-blush text-dw-dark text-[11px] uppercase tracking-luxury font-semibold border border-dw-border transition-colors flex items-center justify-center gap-1.5"
-          >
-            <ShoppingBag size={12} />
-            <span>Add to Bag</span>
-          </button>
+          <span className="text-[11px] text-dw-muted hidden sm:inline truncate">
+            {product.categoryName}
+          </span>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

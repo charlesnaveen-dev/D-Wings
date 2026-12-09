@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, ShieldCheck, Sparkles } from 'lucide-react';
+import { Plus, Minus, ShoppingBag, ShieldCheck, ChevronRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const Cart = () => {
@@ -11,215 +11,220 @@ const Cart = () => {
     subtotal,
     shipping,
     total,
-    totalCount
+    totalCount,
+    orderNote,
+    setOrderNote,
   } = useCart();
 
   const navigate = useNavigate();
 
   if (cartItems.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-6">
-        <div className="w-16 h-16 rounded-full bg-dw-blush mx-auto flex items-center justify-center text-dw-dark">
-          <ShoppingBag size={28} />
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-normal text-dw-dark">
-          Your Shopping Bag is Empty
-        </h1>
-        <p className="text-xs sm:text-sm text-dw-muted max-w-md mx-auto leading-relaxed">
-          You haven’t added any bespoke couture or designer blouses to your bag yet.
-        </p>
-        <div className="pt-4">
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2 py-3.5 px-8 bg-dw-dark text-white text-xs uppercase tracking-luxury font-semibold hover:bg-stone-800 transition-colors shadow-sm"
-          >
-            <span>Explore The Collection</span>
-            <ArrowRight size={14} />
-          </Link>
+      <div className="bg-white py-20 px-4">
+        <div className="max-w-lg mx-auto text-center space-y-5">
+          <ShoppingBag size={46} strokeWidth={1.2} className="mx-auto text-dw-muted" />
+          <h1 className="font-serif text-[28px] sm:text-[34px] font-normal text-dw-dark">
+            Your shopping bag is empty
+          </h1>
+          <p className="text-[13.5px] text-dw-muted leading-relaxed">
+            Discover our handcrafted bridal lehengas, signature Aari blouses, pre-pleated saree frocks, and festive kurthi sets.
+          </p>
+          <div className="pt-2">
+            <Link to="/shop" className="btn-dw-primary px-9">
+              Continue shopping
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-10">
-      
-      {/* Page Title */}
-      <div className="border-b border-dw-border pb-4 flex items-baseline justify-between">
-        <div>
-          <p className="text-xs uppercase tracking-luxury text-dw-gold font-semibold mb-1">
-            Review Selection
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-dw-dark">
-            Your Shopping Bag
+    <div className="bg-white pb-16">
+      <div className="site-container pt-6 sm:pt-10 space-y-8">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="text-[12.5px] text-dw-muted flex items-center gap-1.5">
+          <Link to="/" className="hover:text-dw-dark">Home</Link>
+          <ChevronRight size={13} />
+          <span className="text-dw-dark">Shopping bag</span>
+        </nav>
+
+        {/* Top Studio Assurance Strip matching Maybell Cart top notice layout */}
+        <div className="text-center py-2 space-y-1">
+          <h1 className="font-serif text-[28px] sm:text-[34px] font-normal text-dw-dark">
+            Shopping bag ({totalCount})
           </h1>
+          <p className="text-[13px] text-dw-muted">
+            Every creation includes personal measurement verification by our Sungam master tailors before cutting.
+          </p>
         </div>
-        <span className="text-xs text-dw-muted font-medium">
-          {totalCount} {totalCount === 1 ? 'Garment' : 'Garments'}
-        </span>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        
-        {/* Cart Items List (8 cols on lg) */}
-        <div className="lg:col-span-8 space-y-4">
-          {cartItems.map((item) => (
-            <div
-              key={item.cartItemId}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-6 p-4 sm:p-5 bg-white border border-dw-border shadow-xs"
-            >
-              {/* Product Thumbnail */}
-              <div className="w-24 h-32 sm:w-28 sm:h-36 flex-shrink-0 bg-dw-blush/20 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
+        {/* 2-Column Split matching Maybell step_28_shot_1 (Left 884px table | Right 365px grey summary) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* LEFT TABLE + ORDER NOTE (8 cols) */}
+          <div className="lg:col-span-8 space-y-7">
+            {/* Desktop Table Header */}
+            <div className="hidden sm:grid grid-cols-12 gap-4 pb-3 border-b border-dw-border text-[13px] font-semibold text-dw-dark">
+              <div className="col-span-6">Product</div>
+              <div className="col-span-2 text-center">Price</div>
+              <div className="col-span-2 text-center">Quantity</div>
+              <div className="col-span-2 text-right">Total</div>
+            </div>
 
-              {/* Info */}
-              <div className="flex-1 flex flex-col justify-between space-y-3">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-luxury text-dw-muted font-medium">
-                      {item.categoryName}
-                    </p>
-                    <h3 className="font-serif text-lg sm:text-xl font-medium text-dw-dark">
-                      <Link to={`/product/${item.productId}`} className="hover:text-dw-gold">
+            {/* Cart Rows */}
+            <div className="divide-y divide-dw-border border-b border-dw-border">
+              {cartItems.map((item) => (
+                <div
+                  key={item.cartItemId}
+                  className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"
+                >
+                  {/* Product cell */}
+                  <div className="sm:col-span-6 flex gap-4 items-start">
+                    <Link
+                      to={`/product/${item.productId}`}
+                      className="w-[82px] aspect-[2/3] rounded-[6px] overflow-hidden bg-dw-surface flex-shrink-0"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </Link>
+
+                    <div className="space-y-1">
+                      <Link
+                        to={`/product/${item.productId}`}
+                        className="text-[14px] font-normal text-dw-dark hover:underline leading-snug block"
+                      >
                         {item.name}
                       </Link>
-                    </h3>
-                    <p className="text-xs text-stone-600 mt-1">
-                      Measurement / Size: <span className="font-bold text-dw-dark">{item.size}</span>
-                    </p>
+                      <p className="text-[12.5px] text-dw-muted">{item.size}</p>
+                      <button
+                        type="button"
+                        onClick={() => removeFromCart(item.cartItemId)}
+                        className="text-[12.5px] text-dw-muted hover:text-dw-dark underline underline-offset-2 pt-1 block"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
 
-                  <p className="text-base sm:text-lg font-bold text-dw-dark whitespace-nowrap">
-                    ₹{item.price.toLocaleString('en-IN')}
-                  </p>
-                </div>
+                  {/* Unit Price */}
+                  <div className="sm:col-span-2 flex sm:justify-center justify-between text-[13.5px] text-dw-dark">
+                    <span className="sm:hidden text-dw-muted">Price:</span>
+                    <span>₹{item.price.toLocaleString('en-IN')}</span>
+                  </div>
 
-                {/* Bottom Row: Quantity Stepper & Subtotal */}
-                <div className="flex items-center justify-between pt-3 border-t border-dw-border-light">
-                  <div className="flex items-center gap-4">
-                    {/* Stepper */}
-                    <div className="flex items-center border border-dw-border bg-dw-ivory">
+                  {/* Quantity */}
+                  <div className="sm:col-span-2 flex sm:justify-center justify-between items-center">
+                    <span className="sm:hidden text-[13.5px] text-dw-muted">Quantity:</span>
+                    <div className="inline-flex items-center bg-dw-surface-alt rounded-btn h-[36px]">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
-                        className="px-2.5 py-1 text-stone-600 hover:text-dw-dark text-xs"
-                        aria-label="Decrease quantity"
+                        className="w-9 h-full flex items-center justify-center text-dw-dark hover:text-dw-gold-deep"
+                        aria-label={`Decrease quantity for ${item.name}`}
                       >
                         <Minus size={12} />
                       </button>
-                      <span className="px-3 text-xs font-semibold text-dw-dark min-w-[24px] text-center">
+                      <span className="w-8 text-center text-xs font-semibold text-dw-dark">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
-                        className="px-2.5 py-1 text-stone-600 hover:text-dw-dark text-xs"
-                        aria-label="Increase quantity"
+                        className="w-9 h-full flex items-center justify-center text-dw-dark hover:text-dw-gold-deep"
+                        aria-label={`Increase quantity for ${item.name}`}
                       >
                         <Plus size={12} />
                       </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => removeFromCart(item.cartItemId)}
-                      className="text-stone-400 hover:text-red-600 transition-colors text-xs flex items-center gap-1"
-                    >
-                      <Trash2 size={13} />
-                      <span className="hidden sm:inline">Remove</span>
-                    </button>
                   </div>
 
-                  <div className="text-right">
-                    <span className="text-[11px] text-dw-muted block">Item Total</span>
-                    <span className="text-sm sm:text-base font-bold text-dw-dark">
-                      ₹{(item.price * item.quantity).toLocaleString('en-IN')}
-                    </span>
+                  {/* Line Total */}
+                  <div className="sm:col-span-2 flex sm:justify-end justify-between text-[14px] font-semibold text-dw-dark">
+                    <span className="sm:hidden text-dw-muted font-normal">Total:</span>
+                    <span>₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                   </div>
                 </div>
-
-              </div>
+              ))}
             </div>
-          ))}
 
-          <div className="pt-4 flex items-center justify-between">
-            <Link
-              to="/shop"
-              className="text-xs uppercase tracking-luxury text-dw-dark hover:text-dw-gold font-medium flex items-center gap-1.5"
-            >
-              <span>← Continue Shopping</span>
-            </Link>
+            {/* Order / Measurement Note */}
+            <div className="max-w-[460px] space-y-2">
+              <label htmlFor="cart-order-note" className="block text-[13px] font-semibold text-dw-dark">
+                Add Order / Measurement Note
+              </label>
+              <textarea
+                id="cart-order-note"
+                rows={4}
+                value={orderNote}
+                onChange={(e) => setOrderNote(e.target.value)}
+                placeholder="Share sleeve preferences, neck depth notes, event date, or fitting remarks..."
+                className="w-full bg-white border border-[#D4D4D4] rounded-input p-3 text-[13px] text-dw-dark placeholder:text-dw-muted focus:outline-none focus:border-dw-dark"
+              />
+            </div>
           </div>
-        </div>
 
-        {/* Order Summary Sidebar (4 cols on lg) */}
-        <div className="lg:col-span-4 bg-white p-6 sm:p-8 border border-dw-border shadow-soft space-y-6 lg:sticky lg:top-28">
-          <h2 className="font-serif text-2xl font-medium text-dw-dark border-b border-dw-border pb-3">
-            Order Summary
-          </h2>
-
-          <div className="space-y-3 text-xs">
-            <div className="flex justify-between text-stone-600">
-              <span>Subtotal ({totalCount} items)</span>
-              <span>₹{subtotal.toLocaleString('en-IN')}</span>
-            </div>
-
-            <div className="flex justify-between text-stone-600">
-              <span>Estimated Shipping</span>
-              <span>
-                {shipping === 0 ? (
-                  <span className="text-emerald-700 font-semibold">Complimentary</span>
-                ) : (
-                  `₹${shipping}`
-                )}
+          {/* RIGHT SUMMARY CARD (4 cols, #F5F5F5 bg matching Maybell step_28_shot_1) */}
+          <div className="lg:col-span-4 bg-dw-surface-alt rounded-[6px] p-6 sm:p-8 space-y-5 lg:sticky lg:top-[160px]">
+            <div className="flex items-baseline justify-between">
+              <span className="font-serif text-[22px] font-normal text-dw-dark">Subtotal</span>
+              <span className="text-[18px] font-bold text-dw-dark">
+                ₹{subtotal.toLocaleString('en-IN')}
               </span>
             </div>
 
-            <div className="flex justify-between text-stone-600">
-              <span>Bespoke Measurement Service</span>
-              <span className="text-emerald-700 font-semibold">Free Included</span>
+            <div className="space-y-1.5 text-[12.5px] text-dw-muted border-b border-dw-border pb-4">
+              <div className="flex justify-between">
+                <span>Insured Domestic Shipping</span>
+                <span className="font-semibold text-dw-dark">
+                  {shipping === 0 ? 'Complimentary' : `₹${shipping.toLocaleString('en-IN')}`}
+                </span>
+              </div>
+              <div className="flex justify-between text-dw-dark font-semibold pt-1">
+                <span>Total Estimated</span>
+                <span>₹{total.toLocaleString('en-IN')}</span>
+              </div>
+              <p className="pt-1">
+                Taxes included.{' '}
+                <Link to="/shipping-policy" className="underline">
+                  Shipping policy
+                </Link>{' '}
+                applied at checkout.
+              </p>
             </div>
 
-            <div className="border-t border-dw-border pt-3 flex justify-between text-base font-bold text-dw-dark">
-              <span>Total Amount</span>
-              <span>₹{total.toLocaleString('en-IN')}</span>
-            </div>
-            <p className="text-[10px] text-dw-muted italic">
-              Inclusive of GST and insured shipping across India.
-            </p>
-          </div>
-
-          <div className="space-y-3 pt-2">
             <button
               type="button"
               onClick={() => navigate('/checkout')}
-              className="w-full py-4 bg-dw-dark text-white text-xs uppercase tracking-luxury font-bold hover:bg-stone-800 transition-colors flex items-center justify-center gap-2 shadow-sm"
+              className="btn-dw-primary w-full h-[46px]"
             >
-              <span>Proceed to Checkout</span>
-              <ArrowRight size={14} />
+              Check out
             </button>
-          </div>
 
-          <div className="border-t border-dw-border-light pt-4 space-y-2 text-[11px] text-stone-500">
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={14} className="text-dw-gold flex-shrink-0" />
-              <span>D-wings Studio Fitting & Alteration Guarantee</span>
+            <div className="pt-2 space-y-2.5 text-center">
+              <p className="inline-flex items-center justify-center gap-1.5 text-[12px] font-semibold text-dw-dark">
+                <ShieldCheck size={15} />
+                <span>Guarantee Safe Checkout</span>
+              </p>
+              <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-dw-dark">
+                <span className="px-2 py-1 border border-dw-border rounded-[2px] bg-white">UPI</span>
+                <span className="px-2 py-1 border border-dw-border rounded-[2px] bg-white">VISA</span>
+                <span className="px-2 py-1 border border-dw-border rounded-[2px] bg-white">RUPAY</span>
+                <span className="px-2 py-1 border border-dw-border rounded-[2px] bg-white">COD</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-dw-gold flex-shrink-0" />
-              <span>Master Artisans in Sungam, Coimbatore</span>
-            </div>
-          </div>
 
+            <Link
+              to="/shop"
+              className="block text-center text-xs font-medium text-dw-dark underline underline-offset-4 hover:text-dw-gold-deep"
+            >
+              Continue browsing collections
+            </Link>
+          </div>
         </div>
-
       </div>
-
     </div>
   );
 };

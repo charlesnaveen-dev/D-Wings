@@ -1,7 +1,32 @@
-import React from 'react';
-import { Filter, X, RotateCcw, ChevronDown } from 'lucide-react';
-import { CATEGORIES } from '../data/categories';
-import { SIZES_AVAILABLE } from '../data/products';
+import React, { useState, useEffect } from 'react';
+import { X, ChevronUp, ChevronDown, RotateCcw } from 'lucide-react';
+import { CATEGORIES, getCategoryItemCount } from '../data/categories';
+import { PRODUCTS, SIZES_AVAILABLE } from '../data/products';
+
+const FilterGroup = ({ title, defaultOpen = true, children }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <div className="border-b border-dw-border py-4 first:pt-0">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between text-left py-1"
+      >
+        <span className="font-serif text-[16px] font-normal text-dw-dark">
+          {title}
+        </span>
+        {isOpen ? (
+          <ChevronUp size={16} className="text-dw-dark" />
+        ) : (
+          <ChevronDown size={16} className="text-dw-dark" />
+        )}
+      </button>
+      {isOpen && <div className="pt-3">{children}</div>}
+    </div>
+  );
+};
 
 const ProductFilters = ({
   selectedCategory,
@@ -10,110 +35,170 @@ const ProductFilters = ({
   onSelectSize,
   priceRange,
   onPriceRangeChange,
-  sortBy,
-  onSortChange,
+  onlyNew,
+  onToggleOnlyNew,
+  isDesktopSidebarOpen = true,
   isMobileDrawerOpen,
   onCloseMobileDrawer,
   onResetFilters,
-  totalResults
+  totalResults,
 }) => {
-  const categoriesList = CATEGORIES;
+  useEffect(() => {
+    if (!isMobileDrawerOpen) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onCloseMobileDrawer();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isMobileDrawerOpen, onCloseMobileDrawer]);
 
-  const FilterContent = () => (
-    <div className="space-y-8">
-      {/* Category Filter */}
-      <div>
-        <h4 className="text-xs uppercase tracking-luxury text-dw-dark font-semibold mb-3 border-b border-dw-border pb-1.5">
-          Collection
-        </h4>
-        <div className="flex flex-col space-y-2">
-          {categoriesList.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => onSelectCategory(cat.id)}
-              className={`text-left text-xs py-1.5 px-2 rounded-xs transition-colors flex items-center justify-between ${
-                selectedCategory === cat.id
-                  ? 'bg-dw-dark text-dw-nude font-semibold'
-                  : 'text-stone-600 hover:text-dw-dark hover:bg-dw-blush/40'
-              }`}
-            >
-              <span>{cat.name}</span>
-              {selectedCategory === cat.id && (
-                <span className="w-1.5 h-1.5 rounded-full bg-dw-gold"></span>
-              )}
-            </button>
-          ))}
+  const sizeCounts = SIZES_AVAILABLE.reduce((acc, size) => {
+    acc[size] = PRODUCTS.filter((p) => p.sizes && p.sizes.includes(size)).length;
+    return acc;
+  }, {});
+
+  const newArrivalsCount = PRODUCTS.filter((p) => p.isNew).length;
+
+  const renderFilterGroups = () => (
+    <div>
+      {/* Collections / Product Type */}
+      <FilterGroup title="Product type">
+        <div className="space-y-2">
+          {CATEGORIES.map((cat) => {
+            const count = getCategoryItemCount(cat.id);
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onSelectCategory(cat.id)}
+                className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
+              >
+                <span
+                  className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
+                    active
+                      ? 'bg-dw-dark border-dw-dark text-white'
+                      : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
+                  }`}
+                >
+                  {active && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
+                </span>
+                <span className={active ? 'font-semibold text-dw-dark' : 'text-dw-dark/85 group-hover:text-dw-dark'}>
+                  {cat.name} ({count})
+                </span>
+              </button>
+            );
+          })}
         </div>
-      </div>
+      </FilterGroup>
 
       {/* Size Filter */}
-      <div>
-        <h4 className="text-xs uppercase tracking-luxury text-dw-dark font-semibold mb-3 border-b border-dw-border pb-1.5">
-          Available Size / Fit
-        </h4>
-        <div className="flex flex-wrap gap-2">
+      <FilterGroup title="Size">
+        <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
           <button
             type="button"
             onClick={() => onSelectSize('all')}
-            className={`text-xs py-1.5 px-3 border transition-all ${
-              selectedSize === 'all'
-                ? 'bg-dw-dark text-white border-dw-dark font-semibold'
-                : 'bg-white text-stone-700 border-dw-border hover:border-dw-gold'
-            }`}
+            className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
           >
-            All Sizes
-          </button>
-          {SIZES_AVAILABLE.map((size) => (
-            <button
-              key={size}
-              type="button"
-              onClick={() => onSelectSize(size)}
-              className={`text-xs py-1.5 px-3 border transition-all ${
-                selectedSize === size
-                  ? 'bg-dw-dark text-white border-dw-dark font-semibold'
-                  : 'bg-white text-stone-700 border-dw-border hover:border-dw-gold'
+            <span
+              className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
+                selectedSize === 'all'
+                  ? 'bg-dw-dark border-dw-dark text-white'
+                  : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
               }`}
             >
-              {size}
-            </button>
-          ))}
-        </div>
-      </div>
+              {selectedSize === 'all' && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
+            </span>
+            <span className={selectedSize === 'all' ? 'font-semibold text-dw-dark' : 'text-dw-dark/85'}>
+              All Sizes ({PRODUCTS.length})
+            </span>
+          </button>
 
-      {/* Price Range Filter */}
-      <div>
-        <div className="flex items-center justify-between mb-3 border-b border-dw-border pb-1.5">
-          <h4 className="text-xs uppercase tracking-luxury text-dw-dark font-semibold">
-            Max Price
-          </h4>
-          <span className="text-xs font-semibold text-dw-gold">
-            ₹{priceRange.toLocaleString('en-IN')}
+          {SIZES_AVAILABLE.map((size) => {
+            const active = selectedSize === size;
+            return (
+              <button
+                key={size}
+                type="button"
+                onClick={() => onSelectSize(active ? 'all' : size)}
+                className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
+              >
+                <span
+                  className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
+                    active
+                      ? 'bg-dw-dark border-dw-dark text-white'
+                      : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
+                  }`}
+                >
+                  {active && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
+                </span>
+                <span className={active ? 'font-semibold text-dw-dark' : 'text-dw-dark/85 group-hover:text-dw-dark'}>
+                  {size} ({sizeCounts[size]})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </FilterGroup>
+
+      {/* Edition / New Arrivals */}
+      <FilterGroup title="Edition">
+        <button
+          type="button"
+          onClick={onToggleOnlyNew}
+          className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
+        >
+          <span
+            className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
+              onlyNew
+                ? 'bg-dw-dark border-dw-dark text-white'
+                : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
+            }`}
+          >
+            {onlyNew && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
           </span>
-        </div>
-        <input
-          type="range"
-          min="10000"
-          max="60000"
-          step="2000"
-          value={priceRange}
-          onChange={(e) => onPriceRangeChange(Number(e.target.value))}
-          className="w-full accent-dw-dark cursor-pointer"
-        />
-        <div className="flex justify-between text-[10px] text-dw-muted mt-1">
-          <span>₹10,000</span>
-          <span>₹60,000+</span>
-        </div>
-      </div>
+          <span className={onlyNew ? 'font-semibold text-dw-dark' : 'text-dw-dark/85'}>
+            New Arrivals Only ({newArrivalsCount})
+          </span>
+        </button>
+      </FilterGroup>
 
-      {/* Reset button */}
-      <div className="pt-2">
+      {/* Price Filter */}
+      <FilterGroup title="Price">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between text-[13px]">
+            <span className="text-dw-muted">Up to</span>
+            <span className="font-semibold text-dw-dark">₹{priceRange.toLocaleString('en-IN')}</span>
+          </div>
+          <label htmlFor="price-range-slider" className="sr-only">
+            Maximum price filter
+          </label>
+          <input
+            id="price-range-slider"
+            type="range"
+            min="10000"
+            max="60000"
+            step="2000"
+            value={priceRange}
+            onChange={(e) => onPriceRangeChange(Number(e.target.value))}
+            className="w-full accent-dw-dark cursor-pointer"
+          />
+          <div className="flex justify-between text-[11px] text-dw-muted">
+            <span>₹10,000</span>
+            <span>₹60,000+</span>
+          </div>
+        </div>
+      </FilterGroup>
+
+      {/* Clear All */}
+      <div className="pt-4">
         <button
           type="button"
           onClick={onResetFilters}
-          className="w-full py-2.5 px-4 border border-dw-border text-xs uppercase tracking-luxury text-stone-700 hover:text-dw-dark hover:border-dw-dark flex items-center justify-center gap-2 transition-colors"
+          className="w-full h-[40px] border border-dw-border rounded-btn bg-white text-[12px] font-medium text-dw-dark hover:border-dw-dark flex items-center justify-center gap-2 transition-colors"
         >
           <RotateCcw size={13} />
-          <span>Reset All Filters</span>
+          <span>Clear all filters</span>
         </button>
       </div>
     </div>
@@ -121,58 +206,54 @@ const ProductFilters = ({
 
   return (
     <>
-      {/* Desktop Sidebar Filters */}
-      <aside className="hidden lg:block w-64 flex-shrink-0 pr-8">
-        <div className="sticky top-28 bg-dw-ivory/80 p-5 border border-dw-border">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-dw-border">
-            <h3 className="font-serif text-lg font-medium text-dw-dark flex items-center gap-2">
-              <Filter size={16} className="text-dw-gold" />
-              <span>Refine Pieces</span>
-            </h3>
-            <span className="text-[11px] text-dw-muted font-medium">
-              {totalResults} items
-            </span>
+      {/* Desktop Sidebar (280px / 320px matching Maybell 320px sidebar) */}
+      {isDesktopSidebarOpen && (
+        <aside className="hidden lg:block w-[270px] xl:w-[320px] flex-shrink-0">
+          <div className="sticky top-[160px] pr-2">
+            {renderFilterGroups()}
           </div>
-          <FilterContent />
-        </div>
-      </aside>
+        </aside>
+      )}
 
-      {/* Mobile Filter Drawer */}
+      {/* Mobile / Tablet Slide-Over Filter Drawer matching Maybell step_86_shot_3 */}
       {isMobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden overflow-hidden">
+        <div
+          className="fixed inset-0 z-50 lg:hidden overflow-hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Collection filters"
+        >
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/45 transition-opacity"
             onClick={onCloseMobileDrawer}
+            aria-hidden="true"
           />
-          <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-dw-ivory shadow-drawer z-10 flex flex-col justify-between overflow-y-auto">
-            <div className="p-5">
-              <div className="flex items-center justify-between pb-4 border-b border-dw-border mb-6">
-                <div className="flex items-center gap-2">
-                  <Filter size={16} className="text-dw-gold" />
-                  <h3 className="font-serif text-lg font-medium text-dw-dark">
-                    Refine Catalog
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={onCloseMobileDrawer}
-                  className="p-1.5 text-dw-dark hover:text-dw-gold"
-                  aria-label="Close filter drawer"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <FilterContent />
-            </div>
-
-            <div className="p-5 border-t border-dw-border bg-white">
+          <div className="fixed inset-y-0 left-0 w-[86vw] max-w-[330px] bg-white shadow-drawer z-10 flex flex-col">
+            <div className="px-5 py-4 border-b border-dw-border flex items-center justify-between">
+              <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-dw-dark">
+                Filter
+              </span>
               <button
                 type="button"
                 onClick={onCloseMobileDrawer}
-                className="w-full py-3 bg-dw-dark text-white text-xs uppercase tracking-luxury font-medium hover:bg-stone-800 transition-colors"
+                className="p-1.5 -mr-1.5 text-dw-dark hover:text-dw-gold-deep"
+                aria-label="Close filters"
               >
-                View {totalResults} Results
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+              {renderFilterGroups()}
+            </div>
+
+            <div className="p-4 border-t border-dw-border bg-white">
+              <button
+                type="button"
+                onClick={onCloseMobileDrawer}
+                className="btn-dw-primary w-full"
+              >
+                Show {totalResults} {totalResults === 1 ? 'Creation' : 'Creations'}
               </button>
             </div>
           </div>

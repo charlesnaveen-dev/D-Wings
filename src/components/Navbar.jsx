@@ -1,227 +1,305 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Heart, Search, Menu, X, Phone, MessageSquare, MapPin } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ShoppingBag, Heart, Search, Menu, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { BUSINESS_INFO } from '../data/businessInfo';
+import AnnouncementBar from './AnnouncementBar';
 import MobileDrawer from './MobileDrawer';
+import SearchOverlay from './SearchOverlay';
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+
   const { totalCount, openCart } = useCart();
   const { wishlistCount } = useWishlist();
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 36);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close search and mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsSearchOpen(false);
-  }, [location.pathname]);
+    setOpenDropdown(null);
+  }, [location.pathname, location.search]);
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
-      setIsSearchOpen(false);
-      setSearchQuery('');
-    }
-  };
+  const bridalSubLinks = [
+    { label: 'All Collections', to: '/shop' },
+    { label: 'Bridal & Aari Couture', to: '/shop?category=bridal-aari' },
+    { label: 'Designer Blouses', to: '/shop?category=designer-blouses' },
+    { label: 'Saree Frocks & Gowns', to: '/shop?category=saree-frocks' },
+    { label: 'Kurthi Sets', to: '/shop?category=kurthi-sets' },
+    { label: 'Fashion Shows & Events', to: '/shop?category=fashion-shows' },
+  ];
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Shop', path: '/shop' },
-    { name: 'About', path: '/about' },
-    { name: 'Lookbook', path: '/lookbook' },
-    { name: 'Contact', path: '/contact' },
+  const studioSubLinks = [
+    { label: 'The Atelier Story', to: '/about' },
+    { label: 'Editorial Lookbook', to: '/lookbook' },
+    { label: 'Studio Appointments', to: '/contact' },
+    { label: 'Size & Measurement Guide', to: '/faq' },
   ];
 
   return (
     <>
-      {/* Top verified alert bar (Desktop/Tablet only) */}
-      <div className="hidden md:block bg-dw-dark text-dw-nude text-xs tracking-luxury uppercase py-2 px-4 text-center transition-all duration-300">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <a
-            href={BUSINESS_INFO.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1 text-[11px] hover:text-white transition-colors"
-          >
-            <MapPin size={12} className="text-dw-gold" />
-            <span>{BUSINESS_INFO.locationShort}</span>
-          </a>
-          <span className="mx-auto font-medium text-[11px] sm:text-xs">
-            {BUSINESS_INFO.bioHighlights[0]} • Sungam Atelier
-          </span>
-          <span className="hidden md:inline-flex items-center gap-3 text-[11px]">
-            <a href={BUSINESS_INFO.phoneDialUrl} className="hover:text-white transition-colors flex items-center gap-1">
-              <Phone size={11} className="text-dw-gold" /> Call: {BUSINESS_INFO.phone}
-            </a>
-            <span className="text-stone-600">|</span>
-            <a href={BUSINESS_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
-              <MessageSquare size={11} className="text-dw-gold" /> WhatsApp
-            </a>
-          </span>
-        </div>
-      </div>
+      <AnnouncementBar />
 
-      {/* Main sticky navigation */}
+      {/* Main Sticky Header matching Maybell 140px desktop (80px + 60px) / 60px mobile */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'glass-nav shadow-soft border-b border-dw-border/60 py-2'
-            : 'bg-dw-ivory border-b border-dw-border-light py-3'
+        className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-200 ${
+          isScrolled ? 'shadow-soft' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            
-            {/* Mobile Menu Button */}
-            <div className="flex items-center lg:hidden">
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 -ml-2 text-dw-dark hover:text-dw-gold focus:outline-none"
-                aria-label="Open navigation menu"
-              >
-                <Menu size={24} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="p-2 text-dw-dark hover:text-dw-gold focus:outline-none"
-                aria-label="Open search"
-              >
-                <Search size={20} />
-              </button>
-            </div>
-
-            {/* Brand Logo - Preserved Exactly in Proportions and Visual Identity */}
-            <div className="flex-shrink-0 flex items-center justify-center lg:justify-start">
-              <Link to="/" className="flex items-center gap-3 group">
-                <img
-                  src="/assets/dwings-logo.jpg"
-                  alt="D-wings Designer / Makeover Studio Logo"
-                  className="h-12 sm:h-14 w-auto object-contain rounded-sm transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-                <div className="hidden xl:flex flex-col text-left">
-                  <span className="font-serif text-xl font-semibold tracking-wider text-dw-dark leading-none">
-                    D-wings
-                  </span>
-                  <span className="text-[9px] tracking-luxury uppercase text-dw-muted font-medium mt-1">
-                    Designer / Makeover Studio
-                  </span>
-                </div>
-              </Link>
-            </div>
-
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `text-xs uppercase tracking-luxury transition-colors duration-200 py-2 relative font-medium ${
-                      isActive
-                        ? 'text-dw-dark font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-dw-gold'
-                        : 'text-dw-muted hover:text-dw-dark'
-                    }`
-                  }
-                >
-                  {link.name}
-                </NavLink>
-              ))}
-            </nav>
-
-            {/* Right Action Icons */}
-            <div className="flex items-center space-x-3 sm:space-x-4">
-              {/* Search Toggle (Desktop) */}
-              <button
-                type="button"
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="hidden lg:flex items-center p-2 text-dw-dark hover:text-dw-gold transition-colors"
-                aria-label="Search collection"
-                title="Search collection"
-              >
-                <Search size={20} />
-              </button>
-
-              {/* Wishlist Link */}
-              <Link
-                to="/shop"
-                className="p-2 text-dw-dark hover:text-dw-gold transition-colors relative"
-                aria-label="Wishlist items"
-                title="Wishlist"
-              >
-                <Heart size={20} />
-                {wishlistCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-dw-gold text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-                    {wishlistCount}
-                  </span>
-                )}
-              </Link>
-
-              {/* Cart Button */}
-              <button
-                type="button"
-                onClick={openCart}
-                className="p-2 text-dw-dark hover:text-dw-gold transition-colors relative"
-                aria-label="Shopping bag"
-                title="Shopping Bag"
-              >
-                <ShoppingBag size={20} />
-                {totalCount > 0 && (
-                  <span className="absolute top-1 right-1 bg-dw-dark text-dw-nude text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-                    {totalCount}
-                  </span>
-                )}
-              </button>
-            </div>
+        {/* Top Row: 60px mobile/tablet, 80px desktop */}
+        <div className="site-container h-[60px] lg:h-[80px] grid grid-cols-3 items-center">
+          {/* Left: Hamburger on mobile/tablet, empty spacer on desktop */}
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="lg:hidden p-2 -ml-2 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              aria-label="Open navigation menu"
+            >
+              <Menu size={22} strokeWidth={1.75} />
+            </button>
           </div>
 
-          {/* Expandable Search Input Bar */}
-          {isSearchOpen && (
-            <div className="py-3 px-2 border-t border-dw-border animate-fadeIn">
-              <form onSubmit={handleSearchSubmit} className="relative max-w-xl mx-auto flex items-center">
-                <input
-                  type="text"
-                  placeholder="Search bridal lehengas, aari blouses, kurthis, saree frocks..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  autoFocus
-                  className="w-full bg-white border border-dw-border rounded-none py-2.5 pl-4 pr-12 text-sm text-dw-dark placeholder-dw-muted focus:outline-none focus:border-dw-gold shadow-sm"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-3 text-dw-dark hover:text-dw-gold p-1"
-                  aria-label="Submit search"
-                >
-                  <Search size={18} />
-                </button>
-              </form>
-            </div>
-          )}
+          {/* Center: Brand Logo Lockup */}
+          <div className="flex items-center justify-center">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5 group"
+              aria-label="D-wings Fashion Home"
+            >
+              <img
+                src="/assets/dwings-logo.jpg"
+                alt="D-wings Designer / Makeover Studio"
+                className="h-10 w-10 lg:h-[52px] lg:w-[52px] object-cover rounded-[3px] border border-dw-border-warm flex-shrink-0"
+              />
+              <div className="flex flex-col text-left">
+                <span className="font-serif text-xl lg:text-[26px] font-medium tracking-[0.04em] text-dw-dark leading-none">
+                  D-wings
+                </span>
+                <span className="hidden sm:block text-[8.5px] uppercase tracking-[0.18em] text-dw-muted font-medium mt-1 whitespace-nowrap">
+                  Designer / Makeover Studio
+                </span>
+              </div>
+            </Link>
+          </div>
+
+          {/* Right: Search, Wishlist (desktop), Bag */}
+          <div className="flex items-center justify-end gap-1 sm:gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="p-2 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              aria-label="Search garments"
+            >
+              <Search size={19} strokeWidth={1.75} />
+            </button>
+
+            <Link
+              to="/wishlist"
+              className="hidden sm:inline-flex p-2 text-dw-dark hover:text-dw-gold-deep transition-colors relative"
+              aria-label={`Wishlist (${wishlistCount} saved)`}
+            >
+              <Heart size={19} strokeWidth={1.75} />
+              {wishlistCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dw-gold-deep text-white text-[10px] font-semibold flex items-center justify-center leading-none">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              onClick={openCart}
+              className="p-2 -mr-1 text-dw-dark hover:text-dw-gold-deep transition-colors relative"
+              aria-label={`Shopping bag (${totalCount} items)`}
+            >
+              <ShoppingBag size={19} strokeWidth={1.75} />
+              <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dw-dark text-white text-[10px] font-semibold flex items-center justify-center leading-none">
+                {totalCount}
+              </span>
+            </button>
+          </div>
         </div>
+
+        {/* Desktop Bottom Navigation Row: 60px subtle warm grey strip matching Maybell */}
+        <nav
+          aria-label="Primary"
+          className="hidden lg:flex items-center justify-center h-[60px] bg-dw-surface border-y border-dw-border"
+        >
+          <ul className="flex items-center justify-center gap-7 xl:gap-8 text-[12.5px] font-medium uppercase tracking-[0.06em]">
+            <li>
+              <NavLink
+                to="/shop?sort=newest"
+                className={({ isActive }) =>
+                  `py-4 transition-colors font-bold ${
+                    isActive ? 'text-dw-dark underline underline-offset-4' : 'text-dw-gold-deep hover:text-dw-dark'
+                  }`
+                }
+              >
+                NEW
+              </NavLink>
+            </li>
+
+            {/* Collections Dropdown */}
+            <li
+              className="relative"
+              onMouseEnter={() => setOpenDropdown('collections')}
+              onMouseLeave={() => setOpenDropdown(null)}
+              onFocus={() => setOpenDropdown('collections')}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setOpenDropdown(null);
+                }
+              }}
+            >
+              <div className="flex items-center">
+                <Link
+                  to="/shop"
+                  className="py-4 inline-flex items-center gap-1 text-dw-dark hover:text-dw-gold-deep transition-colors"
+                >
+                  <span>COLLECTIONS</span>
+                  <ChevronDown
+                    size={13}
+                    className={`transition-transform duration-150 ${
+                      openDropdown === 'collections' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </Link>
+              </div>
+
+              {openDropdown === 'collections' && (
+                <div className="absolute left-0 top-full w-[240px] bg-white border border-dw-border shadow-dropdown py-3 px-5 z-50">
+                  <ul className="space-y-2.5 normal-case tracking-normal text-[13px]">
+                    {bridalSubLinks.map((item) => (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setOpenDropdown(null)}
+                          className="block text-dw-dark hover:text-dw-gold-deep transition-colors py-0.5"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+
+            <li>
+              <NavLink
+                to="/shop?category=bridal-aari"
+                className="py-4 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              >
+                BRIDAL & AARI
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/shop?category=designer-blouses"
+                className="py-4 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              >
+                DESIGNER BLOUSES
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/shop?category=saree-frocks"
+                className="py-4 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              >
+                SAREE FROCKS
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/shop?category=kurthi-sets"
+                className="py-4 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              >
+                KURTHI SETS
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/shop?category=fashion-shows"
+                className="py-4 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              >
+                RUNWAY
+              </NavLink>
+            </li>
+
+            {/* Studio Dropdown */}
+            <li
+              className="relative"
+              onMouseEnter={() => setOpenDropdown('studio')}
+              onMouseLeave={() => setOpenDropdown(null)}
+              onFocus={() => setOpenDropdown('studio')}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setOpenDropdown(null);
+                }
+              }}
+            >
+              <Link
+                to="/about"
+                className="py-4 inline-flex items-center gap-1 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              >
+                <span>ATELIER</span>
+                <ChevronDown
+                  size={13}
+                  className={`transition-transform duration-150 ${
+                    openDropdown === 'studio' ? 'rotate-180' : ''
+                  }`}
+                />
+              </Link>
+
+              {openDropdown === 'studio' && (
+                <div className="absolute right-0 top-full w-[220px] bg-white border border-dw-border shadow-dropdown py-3 px-5 z-50">
+                  <ul className="space-y-2.5 normal-case tracking-normal text-[13px]">
+                    {studioSubLinks.map((item) => (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setOpenDropdown(null)}
+                          className="block text-dw-dark hover:text-dw-gold-deep transition-colors py-0.5"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          </ul>
+        </nav>
       </header>
 
-      {/* Mobile slide-out drawer */}
+      {/* Mobile Navigation Drawer */}
       <MobileDrawer
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
-        navLinks={navLinks}
+        onOpenSearch={() => setIsSearchOpen(true)}
+      />
+
+      {/* Top Search Overlay */}
+      <SearchOverlay
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
       />
     </>
   );
