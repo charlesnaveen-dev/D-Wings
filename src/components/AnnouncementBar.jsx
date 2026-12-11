@@ -12,11 +12,11 @@ const ANNOUNCEMENT_ITEMS = [
 const AnnouncementBar = () => {
   return (
     <div
-      className="bg-dw-dark text-white h-[38px] sm:h-[40px] flex items-center overflow-hidden border-b border-black/15 dw-marquee-wrap"
+      className="bg-dw-dark text-white h-[34px] sm:h-[40px] flex items-center overflow-hidden border-b border-black/15 dw-marquee-wrap"
       role="region"
       aria-label="Studio announcements"
     >
-      <div className="dw-marquee-track items-center text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap">
+      <div className="dw-marquee-track items-center text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap">
         {[0, 1].map((loopIdx) => (
           <div key={loopIdx} className="flex items-center" aria-hidden={loopIdx === 1}>
             {ANNOUNCEMENT_ITEMS.map((item, idx) => (

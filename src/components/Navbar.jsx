@@ -64,7 +64,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              className="lg:hidden min-w-[44px] min-h-[44px] -ml-2.5 flex items-center justify-center text-dw-dark hover:text-dw-gold-deep transition-colors"
               aria-label="Open navigation menu"
             >
               <Menu size={22} strokeWidth={1.75} />
@@ -75,16 +75,16 @@ const Navbar = () => {
           <div className="flex items-center justify-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-2.5 group"
+              className="inline-flex items-center gap-2 sm:gap-2.5 group whitespace-nowrap"
               aria-label="D-wings Fashion Home"
             >
               <img
                 src="/assets/dwings-logo.jpg"
                 alt="D-wings Designer / Makeover Studio"
-                className="h-10 w-10 lg:h-[52px] lg:w-[52px] object-cover rounded-[3px] border border-dw-border-warm flex-shrink-0"
+                className="h-9 w-9 sm:h-10 sm:w-10 lg:h-[52px] lg:w-[52px] object-cover rounded-[3px] border border-dw-border-warm flex-shrink-0"
               />
               <div className="flex flex-col text-left">
-                <span className="font-serif text-xl lg:text-[26px] font-medium tracking-[0.04em] text-dw-dark leading-none">
+                <span className="font-serif text-lg sm:text-xl lg:text-[26px] font-medium tracking-[0.04em] text-dw-dark leading-none whitespace-nowrap">
                   D-wings
                 </span>
                 <span className="hidden sm:block text-[8.5px] uppercase tracking-[0.18em] text-dw-muted font-medium mt-1 whitespace-nowrap">
@@ -95,11 +95,11 @@ const Navbar = () => {
           </div>
 
           {/* Right: Search, Wishlist (desktop), Bag */}
-          <div className="flex items-center justify-end gap-1 sm:gap-2.5">
+          <div className="flex items-center justify-end gap-0.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="p-2 text-dw-dark hover:text-dw-gold-deep transition-colors"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-dw-dark hover:text-dw-gold-deep transition-colors"
               aria-label="Search garments"
             >
               <Search size={19} strokeWidth={1.75} />
@@ -107,12 +107,12 @@ const Navbar = () => {
 
             <Link
               to="/wishlist"
-              className="hidden sm:inline-flex p-2 text-dw-dark hover:text-dw-gold-deep transition-colors relative"
+              className="hidden sm:inline-flex min-w-[44px] min-h-[44px] items-center justify-center text-dw-dark hover:text-dw-gold-deep transition-colors relative"
               aria-label={`Wishlist (${wishlistCount} saved)`}
             >
               <Heart size={19} strokeWidth={1.75} />
               {wishlistCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dw-gold-deep text-white text-[10px] font-semibold flex items-center justify-center leading-none">
+                <span className="absolute top-1.5 right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dw-gold-deep text-white text-[10px] font-semibold flex items-center justify-center leading-none">
                   {wishlistCount}
                 </span>
               )}
@@ -121,11 +121,11 @@ const Navbar = () => {
             <button
               type="button"
               onClick={openCart}
-              className="p-2 -mr-1 text-dw-dark hover:text-dw-gold-deep transition-colors relative"
+              className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-dw-dark hover:text-dw-gold-deep transition-colors relative"
               aria-label={`Shopping bag (${totalCount} items)`}
             >
               <ShoppingBag size={19} strokeWidth={1.75} />
-              <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dw-dark text-white text-[10px] font-semibold flex items-center justify-center leading-none">
+              <span className="absolute top-1.5 right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-dw-dark text-white text-[10px] font-semibold flex items-center justify-center leading-none">
                 {totalCount}
               </span>
             </button>

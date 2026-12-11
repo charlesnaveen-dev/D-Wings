@@ -11,7 +11,7 @@ const FooterColumn = ({ title, links, isOpen, onToggle }) => {
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full py-4 flex items-center justify-between md:hidden text-left"
+        className="w-full min-h-[48px] py-3.5 flex items-center justify-between md:hidden text-left"
       >
         <span className="font-serif text-[14px] tracking-[0.08em] uppercase text-dw-dark font-medium">
           {title}
@@ -73,9 +73,9 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-white text-dw-dark border-t border-dw-border pt-12 sm:pt-14 pb-8">
+    <footer className="bg-white text-dw-dark border-t border-dw-border pt-9 sm:pt-14 pb-6 sm:pb-8">
       <div className="site-container">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-dw-border">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10 pb-8 sm:pb-10 border-b border-dw-border">
           {/* Col 1: Brand Lockup & Studio Contact (Strictly NO EMAIL per client instruction) */}
           <div className="md:col-span-4 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3">

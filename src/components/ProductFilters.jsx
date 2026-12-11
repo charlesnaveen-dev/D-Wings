@@ -37,6 +37,8 @@ const ProductFilters = ({
   onPriceRangeChange,
   onlyNew,
   onToggleOnlyNew,
+  onlyFeatured,
+  onToggleOnlyFeatured,
   isDesktopSidebarOpen = true,
   isMobileDrawerOpen,
   onCloseMobileDrawer,
@@ -58,6 +60,7 @@ const ProductFilters = ({
   }, {});
 
   const newArrivalsCount = PRODUCTS.filter((p) => p.isNew).length;
+  const featuredCount = PRODUCTS.filter((p) => p.isFeatured || p.badge === 'Best Seller').length;
 
   const renderFilterGroups = () => (
     <div>
@@ -141,26 +144,47 @@ const ProductFilters = ({
         </div>
       </FilterGroup>
 
-      {/* Edition / New Arrivals */}
-      <FilterGroup title="Edition">
-        <button
-          type="button"
-          onClick={onToggleOnlyNew}
-          className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
-        >
-          <span
-            className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
-              onlyNew
-                ? 'bg-dw-dark border-dw-dark text-white'
-                : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
-            }`}
+      {/* Availability & Edition */}
+      <FilterGroup title="Availability & Edition">
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={onToggleOnlyNew}
+            className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
           >
-            {onlyNew && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
-          </span>
-          <span className={onlyNew ? 'font-semibold text-dw-dark' : 'text-dw-dark/85'}>
-            New Arrivals Only ({newArrivalsCount})
-          </span>
-        </button>
+            <span
+              className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
+                onlyNew
+                  ? 'bg-dw-dark border-dw-dark text-white'
+                  : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
+              }`}
+            >
+              {onlyNew && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
+            </span>
+            <span className={onlyNew ? 'font-semibold text-dw-dark' : 'text-dw-dark/85 group-hover:text-dw-dark'}>
+              New Arrivals ({newArrivalsCount})
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleOnlyFeatured}
+            className="w-full flex items-center gap-2.5 text-left text-[13px] py-0.5 group"
+          >
+            <span
+              className={`w-4 h-4 rounded-[2px] border flex items-center justify-center flex-shrink-0 transition-colors ${
+                onlyFeatured
+                  ? 'bg-dw-dark border-dw-dark text-white'
+                  : 'border-[#CCCCCC] bg-white group-hover:border-dw-dark'
+              }`}
+            >
+              {onlyFeatured && <span className="w-1.5 h-1.5 bg-white rounded-[1px]" />}
+            </span>
+            <span className={onlyFeatured ? 'font-semibold text-dw-dark' : 'text-dw-dark/85 group-hover:text-dw-dark'}>
+              Featured & Best Sellers ({featuredCount})
+            </span>
+          </button>
+        </div>
       </FilterGroup>
 
       {/* Price Filter */}

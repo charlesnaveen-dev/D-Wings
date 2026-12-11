@@ -55,7 +55,7 @@ const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 -mr-2 text-dw-dark hover:text-dw-gold-deep"
+            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-dw-dark hover:text-dw-gold-deep"
             aria-label="Close navigation menu"
           >
             <X size={20} />
@@ -136,6 +136,14 @@ const MobileDrawer = ({ isOpen, onClose, onOpenSearch }) => {
             className="block py-3.5 text-[13px] font-medium uppercase tracking-[0.06em] text-dw-dark"
           >
             Kurthi Sets
+          </Link>
+
+          <Link
+            to="/shop?category=fashion-shows"
+            onClick={onClose}
+            className="block py-3.5 text-[13px] font-medium uppercase tracking-[0.06em] text-dw-dark"
+          >
+            Runway &amp; Events
           </Link>
 
           <Link

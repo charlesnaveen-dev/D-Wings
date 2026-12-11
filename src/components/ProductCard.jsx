@@ -150,7 +150,7 @@ const ProductCard = ({ product, onQuickView, layout = 'grid' }) => {
             type="button"
             onClick={handleToggleWishlist}
             aria-label={isFavorited ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+            className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all ${
               isFavorited
                 ? 'bg-dw-dark text-white opacity-100 shadow-sm'
                 : 'bg-white/90 text-dw-dark opacity-90 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-white shadow-luxury-sm'
@@ -194,7 +194,7 @@ const ProductCard = ({ product, onQuickView, layout = 'grid' }) => {
       </div>
 
       {/* Product Title & Price below image (clean Maybell borderless typography) */}
-      <div className="pt-3 space-y-1 text-left">
+      <div className="pt-2.5 sm:pt-3 space-y-1 text-left">
         <h3 className="font-sans text-[13.5px] sm:text-[14px] font-normal text-dw-dark leading-[1.35] truncate">
           <Link to={`/product/${product.id}`} className="hover:underline underline-offset-2">
             {product.name}

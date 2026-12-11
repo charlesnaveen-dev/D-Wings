@@ -54,7 +54,7 @@ const CartDrawer = () => {
           <button
             type="button"
             onClick={closeCart}
-            className="p-1.5 -mr-1.5 text-dw-dark hover:text-dw-gold-deep transition-colors"
+            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-dw-dark hover:text-dw-gold-deep transition-colors"
             aria-label="Close shopping bag"
           >
             <X size={20} />

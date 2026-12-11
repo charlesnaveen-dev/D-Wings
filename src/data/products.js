@@ -23,9 +23,7 @@ export const PRODUCTS = [
     isFeatured: true,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85"
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85"
     ],
     sizes: ["XS", "S", "M", "L", "XL", "Custom Measure"],
     description: "An opulent crimson and antique gold bridal lehenga crafted with intricate hand-embroidered Aari work and micro-zardozi florets. Tailored meticulously at the D-wings Sungam studio with a scalloped hemline, structured silk blouse, and featherlight organza dupatta.",
@@ -50,8 +48,8 @@ export const PRODUCTS = [
     isFeatured: true,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85"
+      "/assets/catalog/zardozi-plum-blouse-neck.jpg",
+      "/assets/catalog/zardozi-plum-blouse-sleeve.jpg"
     ],
     sizes: ["XS", "S", "M", "L", "XL", "Custom Measure"],
     description: "Hand-embellished silk blouse showcasing traditional peacock and lotus aari motifs enriched with antique nakshi and French knots. Ideal pairing for Kanjeevaram and Banarasi bridal sarees.",
@@ -76,8 +74,7 @@ export const PRODUCTS = [
     isFeatured: true,
     isNew: false,
     images: [
-      "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/39225831/pexels-photo-39225831.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["S", "M", "L", "Custom Measure"],
     description: "A fusion masterpiece uniting the timeless fluidity of a pleated saree pallu with the structured drama of an evening gown. Sculpted in champagne blush shimmer organza with hand-beaded waist cinch.",
@@ -102,8 +99,8 @@ export const PRODUCTS = [
     isFeatured: true,
     isNew: false,
     images: [
-      "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/34077587/pexels-photo-34077587.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://images.pexels.com/photos/34077589/pexels-photo-34077589.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["XS", "S", "M", "L", "XL", "Custom Measure"],
     description: "Three-piece festive ensemble featuring a knee-length flared Chanderi silk kurthi adorned with gota patti detailing, paired with matching cigarette pants and a hand-painted floral dupatta.",
@@ -128,8 +125,7 @@ export const PRODUCTS = [
     isFeatured: true,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/32994040/pexels-photo-32994040.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["S", "M", "L", "Custom Measure"],
     description: "Conceived for high-profile fashion showcases and gala stages. Features an architectural pleated gown paired with a dramatic trailing metallic cape, created at the D-wings Makeover Studio.",
@@ -153,8 +149,8 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: false,
     images: [
-      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/37054321/pexels-photo-37054321.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://images.pexels.com/photos/37054322/pexels-photo-37054322.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["XS", "S", "M", "L", "XL", "Custom Measure"],
     description: "Delicate ivory raw silk base adorned with tone-on-tone cutwork Aari embroidery, lustrous seed pearls, and subtle champagne gold zardozi highlights on the sleeves and collar.",
@@ -178,8 +174,9 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/38526715/pexels-photo-38526715.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://images.pexels.com/photos/38526714/pexels-photo-38526714.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://images.pexels.com/photos/38526709/pexels-photo-38526709.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["S", "M", "L", "Custom Measure"],
     description: "Deep plum micro-velvet bridal ensemble hand-embroidered with traditional flora and paisley Aari stitches, finished with antique gold tilla thread and Swarovski crystal points.",
@@ -203,8 +200,8 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/40407291/pexels-photo-40407291.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://images.pexels.com/photos/40407292/pexels-photo-40407292.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["XS", "S", "M", "L", "Custom Measure"],
     description: "A soft powder blue shimmer crepe saree gown with hand-pleated shoulder drape and embellished crystal brooch at the hip. Lightweight, effortless, and breathtaking in motion.",
@@ -228,8 +225,7 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: false,
     images: [
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=1000&q=85"
+      "/assets/catalog/emerald-anarkali-ensemble.jpg"
     ],
     sizes: ["XS", "S", "M", "L", "XL", "Custom Measure"],
     description: "Jewel-toned emerald green pure silk Anarkali kurthi with 24 flares, accented with delicate golden dabka thread along the neckline and cuffs. Paired with churidar and zari woven organza dupatta.",
@@ -253,8 +249,7 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85"
+      "/assets/catalog/golden-couture-runway.jpg"
     ],
     sizes: ["XS", "S", "M", "Custom Measure"],
     description: "Sculptural evening gown featuring an internal boned corset bodice in hand-woven metallic tissue, cascading into a sweeping structured trail. Created for fashion pageants and gala events.",
@@ -278,8 +273,7 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: true,
     images: [
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=85"
+      "/assets/catalog/peach-rose-aari-sleeve.jpg"
     ],
     sizes: ["XS", "S", "M", "L", "XL", "Custom Measure"],
     description: "Soft rose blush silk blouse designed with illusion sheer tulle sleeves detailed with trailing floral vine Aari needlework and glistening micro-cut dana beads.",
@@ -303,8 +297,8 @@ export const PRODUCTS = [
     isFeatured: false,
     isNew: false,
     images: [
-      "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85"
+      "https://images.pexels.com/photos/11629758/pexels-photo-11629758.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://images.pexels.com/photos/11629757/pexels-photo-11629757.jpeg?auto=compress&cs=tinysrgb&w=1000"
     ],
     sizes: ["S", "M", "L", "XL", "Custom Measure"],
     description: "A fresh interpretation of South Indian traditional drape converted into an effortless cocktail dress. Styled in rich copper champagne georgette with hand-pleated tiered flare.",
